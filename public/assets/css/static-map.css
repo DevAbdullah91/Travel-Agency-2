@@ -1,0 +1,41 @@
+#chartdiv {
+    max-width: 50%;
+    width: 100%;
+    height: 650px;
+    background-color: #e8e0d5;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ruler-map-panel { 
+  cursor: pointer;
+  opacity: 0.3;
+}
+.ruler-map-panel.is-active {
+  opacity: 1;
+}
+@media (max-width: 1299.98px) {
+  #chartdiv {
+      max-width: 60%;
+  }
+}
+@media (max-width: 992.98px) {
+  #chartdiv {
+      max-width: 70%;
+      height: 600px;
+  }
+}
+@media (max-width: 767.98px) {
+  #chartdiv {
+      max-width: 85%;
+      height: 550px;
+  }
+  .ruler-map-panel {
+      opacity: 1;
+  }
+}
+@media (max-width: 575.98px) {
+  #chartdiv {
+      max-width: 90%;
+      height: 400px;
+  }
+}

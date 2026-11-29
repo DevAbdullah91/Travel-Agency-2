@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import SiteHeader from '@/components/SiteHeader';
 import GlobalPresenceMap from '@/components/GlobalPresenceMap';
@@ -207,7 +208,7 @@ export default function HomePage() {
           <div className="services-wrapper overflow-hidden h-100 z-index-2 position-relative">
             <div
               data-service-index="0"
-              data-link="https://columbus-travel.com/service/executive-travel/"
+              data-link="/services"
               className="service-item position-absolute mob-vh-100 w-100 z-index-2 overflow-hidden first-service active"
             >
               <div className="fit-img service-item-img-wrapper">
@@ -230,8 +231,8 @@ export default function HomePage() {
               </div>
               <div className="service-desc text-18 font-500 c-white z-index-10 position-absolute">
                 <div className="plus-button main-plus-button border-radius-50 d-flex justify-content-center align-items-center bg-dark-blue">
-                  <a
-                    href="https://columbus-travel.com/service/executive-travel/"
+                  <Link
+                    href="/services"
                     className="plus-button-link d-flex align-items-center justify-content-center w-100 h-100"
                     title="Learn more about Executive Travel"
                   >
@@ -244,7 +245,7 @@ export default function HomePage() {
                         fill="#FEF8ED"
                       />
                     </svg>
-                  </a>
+                  </Link>
                 </div>
                 Joyland Travel &amp; Tours delivers seamless executive travel solutions designed to make every journey effortless. From premium flights and accommodation to end‑to‑end coordination, smart technology, and 24/7 support, we handle the details so your executives can focus on what matters most.
               </div>
@@ -252,7 +253,7 @@ export default function HomePage() {
 
             <div
               data-service-index="1"
-              data-link="https://columbus-travel.com/service/flights/"
+              data-link="/services"
               className="service-item position-absolute mob-vh-100 w-100 z-index-2 overflow-hidden"
             >
               <div className="fit-img service-item-img-wrapper">
@@ -270,8 +271,8 @@ export default function HomePage() {
               </div>
               <div className="service-desc text-18 font-500 c-white z-index-10 position-absolute">
                 <div className="plus-button main-plus-button border-radius-50 d-flex justify-content-center align-items-center bg-dark-blue">
-                  <a
-                    href="https://columbus-travel.com/service/flights/"
+                  <Link
+                    href="/services"
                     className="plus-button-link d-flex align-items-center justify-content-center w-100 h-100"
                     title="Learn more about Flights"
                   >
@@ -284,7 +285,7 @@ export default function HomePage() {
                         fill="#FEF8ED"
                       />
                     </svg>
-                  </a>
+                  </Link>
                 </div>
                 Flexible flights, great deals, and 24/7 support, expert help for stress-free travel, anytime, anywhere.
               </div>
@@ -292,7 +293,7 @@ export default function HomePage() {
 
             <div
               data-service-index="2"
-              data-link="https://columbus-travel.com/service/hotels/"
+              data-link="/services"
               className="service-item position-absolute mob-vh-100 w-100 z-index-2 overflow-hidden"
             >
               <div className="fit-img service-item-img-wrapper">
@@ -310,8 +311,8 @@ export default function HomePage() {
               </div>
               <div className="service-desc text-18 font-500 c-white z-index-10 position-absolute">
                 <div className="plus-button main-plus-button border-radius-50 d-flex justify-content-center align-items-center bg-dark-blue">
-                  <a
-                    href="https://columbus-travel.com/service/hotels/"
+                  <Link
+                    href="/services"
                     className="plus-button-link d-flex align-items-center justify-content-center w-100 h-100"
                     title="Learn more about Hotels"
                   >
@@ -324,7 +325,7 @@ export default function HomePage() {
                         fill="#FEF8ED"
                       />
                     </svg>
-                  </a>
+                  </Link>
                 </div>
                 Business or leisure, we offer travel and stays that blend comfort, convenience, and seamless service.
               </div>
@@ -332,7 +333,7 @@ export default function HomePage() {
 
             <div
               data-service-index="3"
-              data-link="https://columbus-travel.com/service/logistics/"
+              data-link="/services"
               className="service-item position-absolute mob-vh-100 w-100 z-index-2 overflow-hidden"
             >
               <div className="fit-img service-item-img-wrapper">
@@ -350,8 +351,8 @@ export default function HomePage() {
               </div>
               <div className="service-desc text-18 font-500 c-white z-index-10 position-absolute">
                 <div className="plus-button main-plus-button border-radius-50 d-flex justify-content-center align-items-center bg-dark-blue">
-                  <a
-                    href="https://columbus-travel.com/service/logistics/"
+                  <Link
+                    href="/services"
                     className="plus-button-link d-flex align-items-center justify-content-center w-100 h-100"
                     title="Learn more about Logistics"
                   >
@@ -364,7 +365,7 @@ export default function HomePage() {
                         fill="#FEF8ED"
                       />
                     </svg>
-                  </a>
+                  </Link>
                 </div>
                 We provide travel and accommodations that combine comfort, convenience, and smooth service for both business and leisure travelers.
               </div>
@@ -419,7 +420,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <div className="col-12 col-lg-5 g-0 mt-3 mt-lg-0">
-                    <a href="https://columbus-travel.com/news-travel-insights/" className="d-flex button-wrapper style2" target="_self">
+                    <Link href="/travel-packages" className="d-flex button-wrapper style2">
                       <span className="button line-height1 d-flex align-items-center justify-content-center position-relative text-18 c-dark-blue font-500">
                         EXPLORE MORE
                       </span>
@@ -433,7 +434,7 @@ export default function HomePage() {
                           </svg>
                         </span>
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
 
@@ -444,18 +445,18 @@ export default function HomePage() {
                       <div className="row">
                         <div className="col-lg-6 col-12">
                           <h3 className="postTitle font-500 text-30 c-white mb-lg-100 mb-2">
-                            <a className="c-white" href="https://columbus-travel.com/travel-insights/kmeaters-cycling-team/">
+                            <Link className="c-white" href="/travel-packages">
                               KMeaters Cycling Team
-                            </a>
+                            </Link>
                           </h3>
                         </div>
                         <div className="col-lg-6 col-12">
                           <div className="text-18 font-500">
                             <div className="mb-2">
                               Category:{' '}
-                              <a className="c-white" href="https://columbus-travel.com/category/travel-insights/">
+                              <Link className="c-white" href="/#latest-news">
                                 Travel Insights
-                              </a>
+                              </Link>
                             </div>
                             <div>Date: 14/07/2025</div>
                           </div>
@@ -467,16 +468,15 @@ export default function HomePage() {
                         The KMeaters cycling team just returned from a smooth and memorable tour in Arcalis, thanks to Joyland Travel &amp; Tours’ expert planning.
                       </div>
                     </div>
-                    <a
-                      href="https://columbus-travel.com/travel-insights/kmeaters-cycling-team/"
+                    <Link
+                      href="/travel-packages"
                       className="d-flex button-wrapper shadow max-content pushUp"
-                      target="_self"
                     >
                       <span className="button line-height1 d-flex align-items-center justify-content-center position-relative text-18 c-dark-blue font-500">
                         READ MORE
                       </span>
                       {renderReadMoreArrow('mask0_589_860_news1')}
-                    </a>
+                    </Link>
                   </div>
 
                   <hr className="b-border border-white opacity-100 m-0 z-index--1 position-relative reveal" />
@@ -485,18 +485,18 @@ export default function HomePage() {
                       <div className="row">
                         <div className="col-lg-6 col-12">
                           <h3 className="postTitle font-500 text-30 c-white mb-lg-100 mb-2">
-                            <a className="c-white" href="https://columbus-travel.com/news/columbus-travel-turns-1/">
+                            <Link className="c-white" href="/travel-packages">
                               Joyland Travel &amp; Tours Highlights
-                            </a>
+                            </Link>
                           </h3>
                         </div>
                         <div className="col-lg-6 col-12">
                           <div className="text-18 font-500">
                             <div className="mb-2">
                               Category:{' '}
-                              <a className="c-white" href="https://columbus-travel.com/category/news/">
+                              <Link className="c-white" href="/#latest-news">
                                 News
-                              </a>
+                              </Link>
                             </div>
                             <div>Date: 18/07/2025</div>
                           </div>
@@ -508,16 +508,15 @@ export default function HomePage() {
                         Joyland Travel &amp; Tours celebrates delivering licensed, dependable airline ticketing, tours, and dedicated travel support from Karachi worldwide.
                       </div>
                     </div>
-                    <a
-                      href="https://columbus-travel.com/news/columbus-travel-turns-1/"
+                    <Link
+                      href="/travel-packages"
                       className="d-flex button-wrapper shadow max-content pushUp"
-                      target="_self"
                     >
                       <span className="button line-height1 d-flex align-items-center justify-content-center position-relative text-18 c-dark-blue font-500">
                         READ MORE
                       </span>
                       {renderReadMoreArrow('mask0_589_860_news2')}
-                    </a>
+                    </Link>
                   </div>
                   <hr className="b-border border-white opacity-100 m-0 z-index--1 position-relative" />
                 </div>

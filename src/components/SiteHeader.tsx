@@ -134,24 +134,24 @@ export default function SiteHeader({ showPlanYourTrip = true }: SiteHeaderProps)
                   </Link>
                   <ul ref={subListRef} className="sub-menu">
                     <li id="menu-item-488" className="menu-item menu-item-type-post_type menu-item-object-service level-2 menu-item-488">
-                      <a href={isHome ? '#services' : 'https://columbus-travel.com/service/flights/'} onClick={() => setMenuOpen(false)}>
+                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
                         {renderAnimatedLinkContent('Flights')}
-                      </a>
+                      </Link>
                     </li>
                     <li id="menu-item-490" className="menu-item menu-item-type-post_type menu-item-object-service level-2 menu-item-490">
-                      <a href={isHome ? '#services' : 'https://columbus-travel.com/service/hotels/'} onClick={() => setMenuOpen(false)}>
+                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
                         {renderAnimatedLinkContent('Hotels')}
-                      </a>
+                      </Link>
                     </li>
                     <li id="menu-item-489" className="menu-item menu-item-type-post_type menu-item-object-service level-2 menu-item-489">
-                      <a href={isHome ? '#services' : 'https://columbus-travel.com/service/logistics/'} onClick={() => setMenuOpen(false)}>
+                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
                         {renderAnimatedLinkContent('Logistics')}
-                      </a>
+                      </Link>
                     </li>
                     <li id="menu-item-791" className="menu-item menu-item-type-custom menu-item-object-custom level-2 menu-item-791">
-                      <a href={isHome ? '#services' : 'https://columbus-travel.com/service/executive-travel/'} onClick={() => setMenuOpen(false)}>
+                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
                         {renderAnimatedLinkContent('Executive Travel')}
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                 </li>
@@ -168,9 +168,9 @@ export default function SiteHeader({ showPlanYourTrip = true }: SiteHeaderProps)
                 </li>
 
                 <li id="menu-item-487" className="menu-item menu-item-type-post_type_archive menu-item-object-jobs level-1 menu-item-487">
-                  <a href="https://columbus-travel.com/jobs/">
+                  <Link href="/" onClick={() => setMenuOpen(false)}>
                     {renderAnimatedLinkContent('Careers')}
-                  </a>
+                  </Link>
                 </li>
 
                 <li id="menu-item-184" className="menu-item menu-item-type-post_type menu-item-object-page level-1 menu-item-184">

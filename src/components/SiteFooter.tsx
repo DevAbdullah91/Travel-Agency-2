@@ -86,15 +86,15 @@ export default function SiteFooter({
             </div>
             <div className="col-12 col-md-6 text-md-end">
               <p className="text-24 font-600 mb-0">
-                Website Made By{' '}
+                Made by{' '}
                 <a
                   className="c-ciel d-inline-block"
-                  href="https://www.ruler.agency/"
-                  title="Ruler Digital Agency"
+                  href="https://www.nexeagent.com/"
+                  title="NexeAgent"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Ruler
+                  NexeAgent
                 </a>
               </p>
             </div>

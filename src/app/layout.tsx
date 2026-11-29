@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import React from 'react';
-import CookieConsent from '@/components/CookieConsent';
 
 export const metadata: Metadata = {
   title: 'Home - Joyland Travel & Tours',
@@ -28,16 +27,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px; }
-              :root {
-                --rfc-bg: #fef8ed;
-                --rfc-text: #000000;
-                --rfc-acc-bg: #379eda;
-                --rfc-acc-text: #262262;
-                --rfc-rej-bg: #262262;
-                --rfc-rej-text: #ffffff;
-                --rfc-cus-bg: #262262;
-                --rfc-cus-text: #ffffff;
-              }
               .travel-package-info a[href$=".pdf"]::before {
                 display: none;
               }
@@ -59,7 +48,6 @@ export default function RootLayout({
             `,
           }}
         />
-        <link rel="stylesheet" id="rfc-css-css" href="/assets/css/rfc.css" media="all" />
         <link rel="stylesheet" id="bootstrap-css" href="/assets/css/bootstrap.min.css" media="all" />
         <link rel="stylesheet" id="swiper-css" href="/assets/css/swiper-bundle.min.css" media="all" />
         <link rel="stylesheet" id="magnific-css-css" href="/assets/css/magnific-popup.min.css" media="all" />
@@ -84,7 +72,6 @@ export default function RootLayout({
       </head>
       <body className="home wp-singular page-template page-template-template-home page-template-template-home-php page page-id-8 wp-custom-logo wp-theme-columbus-travel">
         {children}
-        <CookieConsent />
 
         <Script src="/assets/js/jquery-3.7.1.min.js" strategy="beforeInteractive" />
         <Script src="/assets/js/swiper-bundle.min.js" strategy="afterInteractive" />

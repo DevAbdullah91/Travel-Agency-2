@@ -38,7 +38,6 @@ export default function PlanYourTripView({
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [notes, setNotes] = useState('');
-  const [privacyAgreed, setPrivacyAgreed] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
@@ -75,10 +74,6 @@ export default function PlanYourTripView({
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setFormError('Please enter a valid email address.');
-      return;
-    }
-    if (!privacyAgreed) {
-      setFormError('Please agree with the Privacy Policy to continue.');
       return;
     }
 
@@ -551,26 +546,6 @@ export default function PlanYourTripView({
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
                           />
-                        </div>
-
-                        <div className="wpforms-field wpforms-field-checkbox">
-                          <ul className="wpforms-field-required">
-                            <li className="choice-1 depth-1">
-                              <input
-                                type="checkbox"
-                                id="booking-privacy"
-                                checked={privacyAgreed}
-                                onChange={(e) => setPrivacyAgreed(e.target.checked)}
-                              />
-                              <label className="wpforms-field-label-inline" htmlFor="booking-privacy">
-                                I agree with the{' '}
-                                <a href="https://columbus-travel.com/privacy-policy/" target="_blank" rel="noopener noreferrer">
-                                  Privacy Policy
-                                </a>
-                                .
-                              </label>
-                            </li>
-                          </ul>
                         </div>
 
                         {formError && (

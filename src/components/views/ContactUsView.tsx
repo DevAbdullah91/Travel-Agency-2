@@ -10,7 +10,6 @@ interface FormErrors {
   first?: string;
   last?: string;
   email?: string;
-  privacy?: string;
 }
 
 export default function ContactUsView() {
@@ -19,7 +18,6 @@ export default function ContactUsView() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
-  const [privacyAgreed, setPrivacyAgreed] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -36,7 +34,6 @@ export default function ContactUsView() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!privacyAgreed) nextErrors.privacy = 'This field is required.';
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -263,37 +260,6 @@ export default function ContactUsView() {
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                           />
-                        </div>
-
-                        <div id="wpforms-209-field_8-container" className="wpforms-field wpforms-field-checkbox" data-field-type="checkbox" data-field-id="8">
-                          <fieldset>
-                            <legend className="wpforms-field-label wpforms-label-hide" aria-hidden="false">
-                              Checkboxes <span className="wpforms-required-label" aria-hidden="true">*</span>
-                            </legend>
-                            <ul id="wpforms-209-field_8" className="wpforms-field-required">
-                              <li className="choice-1 depth-1">
-                                <input
-                                  type="checkbox"
-                                  id="wpforms-209-field_8_1"
-                                  name="wpforms[fields][8][]"
-                                  className={errors.privacy ? 'wpforms-error' : undefined}
-                                  aria-invalid={errors.privacy ? 'true' : undefined}
-                                  value="I agree with the Privacy Policy."
-                                  checked={privacyAgreed}
-                                  onChange={(e) => setPrivacyAgreed(e.target.checked)}
-                                  required
-                                />
-                                <label className="wpforms-field-label-inline" htmlFor="wpforms-209-field_8_1">
-                                  I agree with the{' '}
-                                  <a href="https://columbus-travel.com/privacy-policy/" target="_blank" rel="noopener noreferrer">
-                                    Privacy Policy
-                                  </a>
-                                  .
-                                </label>
-                              </li>
-                            </ul>
-                          </fieldset>
-                          {errors.privacy && <em className="wpforms-error">{errors.privacy}</em>}
                         </div>
                       </div>
 

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -9,28 +10,28 @@ import { initVerticalSwiper, waitForGlobals } from '@/lib/animations';
 const ACCORDION_ITEMS = [
   {
     title: 'EXECUTIVE TRAVEL',
-    desc: 'Executive travel should feel effortless. That’s why our core services are designed to take the stress out of every trip. At Columbus Travel, we handle the details — from premium flight and hotel arrangements to smooth, end‑to‑end travel coordination — so your executives can stay focused on what matters most.',
+    desc: 'Executive travel should feel effortless. That’s why our core services are designed to take the stress out of every trip. At Joyland Travel & Tours, we handle the details — from premium flight and hotel arrangements to smooth, end‑to‑end travel coordination — so your executives can stay focused on what matters most.',
     img: '/assets/images/services/acc-exec.jpg',
     webp: '/assets/images/services/acc-exec.jpg.webp',
-    href: 'https://columbus-travel.com/service/executive-travel/',
+    href: '/plan-your-trip?option=Executive%20Travel',
   },
   {
     title: 'FLIGHTS',
     desc: 'Enjoy flexible flight options for every journey, whether you’re booking a one-way, round-trip, or multi-city adventure. With unbeatable airfare deals across a vast network of airlines and destinations, we offer the best options that fit your schedule and budget. Our effortless booking process, combined with 24/7 support, ensures a smooth experience from start to finish.',
     img: '/assets/images/services/acc-flights.jpg',
-    href: 'https://columbus-travel.com/service/flights/',
+    href: '/plan-your-trip?option=Flights',
   },
   {
     title: 'HOTELS',
     desc: 'Discover a wide range of accommodations and travel options that cater to both business and leisure travellers. Whether you’re sailing across the seas for a corporate event, flying to a remote destination for business, or relaxing on a vacation getaway, we provide the perfect blend of comfort, functionality, and convenience.',
     img: '/assets/images/services/acc-hotels.jpg',
-    href: 'https://columbus-travel.com/service/hotels/',
+    href: '/plan-your-trip?option=Hotels',
   },
   {
     title: 'LOGISTICS',
     desc: 'Experience seamless logistics solutions tailored for both business and personal needs. Whether you’re shipping products for your company or managing a personal move, our efficient services offer the perfect blend of reliability, speed, and affordability.',
     img: '/assets/images/services/acc-logistics.jpg',
-    href: 'https://columbus-travel.com/service/logistics/',
+    href: '/plan-your-trip?option=Logistics',
   },
 ];
 
@@ -427,7 +428,7 @@ export default function ServicesView() {
                         <img width={244} height={252} src={item.img} alt="" decoding="async" />
                       )}
                     </div>
-                    <a
+                    <Link
                       className="service-link circle bg-dark-blue border-radius-50 d-flex align-items-center justify-content-center"
                       href={item.href}
                     >
@@ -437,7 +438,7 @@ export default function ServicesView() {
                           fill="#EAE4DA"
                         />
                       </svg>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

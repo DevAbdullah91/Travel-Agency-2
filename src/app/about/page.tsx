@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -137,9 +138,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="d-flex justify-content-center">
-            <a href="https://columbus-travel.com/jobs/" className="d-flex button-wrapper style2" target="_self">
+            <Link href="/" className="d-flex button-wrapper style2">
               <span className="button line-height1 d-flex align-items-center justify-content-center position-relative text-18 c-dark-blue font-500">
-                VIEW JOB POSTINGS
+                BACK TO HOME
               </span>
               <span className="arrow-wrapper position-relative">
                 <span className="border-radius-50 arrow position-absolute overflow-hidden">
@@ -151,7 +152,7 @@ export default function AboutPage() {
                   </svg>
                 </span>
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

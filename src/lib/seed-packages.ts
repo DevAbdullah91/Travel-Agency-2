@@ -20,8 +20,7 @@ export const SEED_PACKAGES: TravelPackage[] = [
     physicalLevel: 'Suitable for All',
     months: 'August / 2026',
     departures: ['13/08/2026'],
-    brochureUrl:
-      'https://columbus-travel.com/wp-content/uploads/securepdfs/2026/09/Georgia-Cultural-Discovery-Tour-GE3397v2.pdf',
+    brochureUrl: '',
     pricePerPerson: null,
     maxCapacity: 20,
     isActive: true,
@@ -44,8 +43,7 @@ export const SEED_PACKAGES: TravelPackage[] = [
     physicalLevel: 'Suitable for All',
     months: 'October / 2026',
     departures: ['25/10/2026'],
-    brochureUrl:
-      'https://columbus-travel.com/wp-content/uploads/securepdfs/2026/09/Georgia-Cultural-Discovery-Tour-GE3398v2.pdf',
+    brochureUrl: '',
     pricePerPerson: null,
     maxCapacity: 20,
     isActive: true,

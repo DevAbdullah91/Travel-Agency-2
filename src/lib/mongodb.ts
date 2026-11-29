@@ -25,14 +25,17 @@ export async function getMongoClient(): Promise<MongoClient> {
   const uri = process.env.MONGODB_URI?.trim();
   if (!isMongoConfigured() || !uri) {
     throw new MongoConfigError(
-      'MONGODB_URI is not configured yet. Set your MongoDB cluster connection string in .env.local and restart the server.'
+      'MONGODB_URI is not configured yet. Set your MongoDB cluster connection string in environment variables.'
     );
   }
 
   if (!globalThis._mongoClientPromise || globalThis._mongoUriKey !== uri) {
     const client = new MongoClient(uri, {
-      serverSelectionTimeoutMS: 5000,
-      connectTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000,
+      maxPoolSize: 10,
+      minPoolSize: 0,
+      maxIdleTimeMS: 30000,
     });
     globalThis._mongoUriKey = uri;
     globalThis._mongoClientPromise = client.connect().catch((err) => {

@@ -5,159 +5,246 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'About - Joyland Travel & Tours',
+  title: 'About Us - Joyland Travel & Tours',
   description:
-    "Joyland Travel & Tours (DTS Licence No. 6185) — delivering reliable, high-quality, and cost-effective travel solutions tailored to our customers' needs.",
+    'Joyland Travel & Tours (DTS Licence No. 6185) — delivering reliable, high-quality, and cost-effective travel solutions from Bahadurabad, Karachi.',
 };
+
+const CORE_VALUES = [
+  {
+    num: '01',
+    title: 'Integrity First',
+    desc: 'Honesty, transparency, and ethical conduct sit at the heart of every fare quote, itinerary, and client partnership.',
+  },
+  {
+    num: '02',
+    title: 'Accountability & Trust',
+    desc: 'Registered under DTS Licence No. 6185, we take full ownership of your travel arrangements from departure to return.',
+  },
+  {
+    num: '03',
+    title: 'Precision & Speed',
+    desc: 'Fast turnaround on complex multi-city airfares, maritime crew movements, visa guidance, and last-minute schedule changes.',
+  },
+  {
+    num: '04',
+    title: 'Value Without Compromise',
+    desc: 'Tailored hotel tiers, airline options, and curated holiday packages crafted for maximum comfort within your budget.',
+  },
+];
 
 export default function AboutPage() {
   return (
-    <PageShell bodyClass="wp-singular page-template page-template-template-about page-template-template-about-php page page-id-2 wp-custom-logo wp-theme-columbus-travel">
+    <PageShell bodyClass="jl-site">
       <SiteHeader />
 
-      <section id="inner-hero" className="pad-30 pad-sm-20 mt-170 position-relative">
-        <div className="inner d-flex h-100 align-items-center justify-content-center position-relative">
-          <div className="fit-img inner-hero-square position-absolute start-0 reveal reveal-left">
-            <picture>
-              <source srcSet="/assets/images/about/hero-square.jpg.webp" type="image/webp" />
-              <img width={230} height={230} src="/assets/images/about/hero-square.jpg" className="" alt="" decoding="async" />
-            </picture>
+      {/* Inner Hero */}
+      <section className="jl-page-hero">
+        <div className="jl-container">
+          <div className="jl-page-hero-grid">
+            <div>
+              <span className="jl-eyebrow jl-eyebrow--light">About Us · DTS Licence No. 6185</span>
+              <h1 className="jl-h1 text-white">
+                Delivering Reliable, <span className="jl-text-accent">High-Quality</span> Travel Solutions
+              </h1>
+              <p className="jl-hero-sub">
+                Our mission is delivering the most reliable, high-quality, and cost-effective travel solutions tailored
+                to corporate executives, maritime crews, Umrah pilgrims, and leisure travelers worldwide.
+              </p>
+              <div className="d-flex flex-wrap gap-3">
+                <Link href="/travel-packages" className="jl-btn jl-btn--gold">
+                  Explore Packages →
+                </Link>
+                <Link href="/contact-us" className="jl-btn jl-btn--outline-light">
+                  Contact Karachi Office
+                </Link>
+              </div>
+            </div>
+
+            <div className="jl-page-hero-media">
+              <img src="/assets/images/about/hero-square.jpg" alt="Global travel destination" />
+              <img src="/assets/images/about/hero-portrait.jpg" alt="Hospitality & skyline" />
+              <img
+                src="/assets/images/about/hero-landscape.jpg"
+                alt="Curated travel experience"
+                style={{ gridColumn: 'span 2', height: '150px' }}
+              />
+            </div>
           </div>
-          <div className="fit-img inner-hero-landscape position-absolute reveal reveal-top">
-            <picture>
-              <source srcSet="/assets/images/about/hero-landscape.jpg.webp" type="image/webp" />
-              <img width={350} height={135} src="/assets/images/about/hero-landscape.jpg" className="" alt="" decoding="async" />
-            </picture>
+        </div>
+      </section>
+
+      {/* Our Vision Section */}
+      <section className="jl-section jl-section--white">
+        <div className="jl-container">
+          <div className="row align-items-center g-5">
+            <div className="col-12 col-lg-6">
+              <div className="position-relative">
+                <img
+                  src="/assets/images/about/vision-bg.jpg"
+                  alt="Joyland Travel Vision"
+                  className="w-100"
+                  style={{ height: '420px', objectFit: 'cover', borderRadius: '24px' }}
+                />
+                <div
+                  className="bg-white p-3"
+                  style={{
+                    position: 'absolute',
+                    bottom: '-22px',
+                    right: '22px',
+                    borderRadius: '18px',
+                    boxShadow: '0 16px 40px rgba(21,18,61,0.16)',
+                    maxWidth: '230px',
+                    border: '1px solid rgba(38,34,98,0.1)',
+                  }}
+                >
+                  <img
+                    src="/assets/images/about/vision-square.jpg"
+                    alt="Travel excellence"
+                    style={{ width: '100%', height: '130px', objectFit: 'cover', borderRadius: '12px' }}
+                  />
+                  <div className="mt-2 fw-semibold" style={{ fontSize: '13px', color: '#262262' }}>
+                    Karachi Head Office · Serving Worldwide
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <span className="jl-eyebrow jl-eyebrow--gold">Our Vision</span>
+              <h2 className="jl-h2 mb-4">
+                Setting the Benchmark in <span className="jl-text-accent">Innovation &amp; Care</span>
+              </h2>
+              <p className="jl-lead mb-4">
+                To become a leading global travel partner by delivering continuous innovation, exceptional service, and
+                unmatched value across every booking.
+              </p>
+              <p style={{ color: '#525475', fontSize: '15.5px', lineHeight: 1.7 }}>
+                Headquartered at Balad Trade Center-II (BTC-2), 7th Floor, Office No. 701, 114 Alamgir Road,
+                Bahadurabad, Karachi, Joyland Travel &amp; Tours combines deep local market expertise with global airline
+                and hospitality partnerships — addressing client requirements with flexibility, speed, and dependable
+                24/7 support.
+              </p>
+
+              <div className="d-flex flex-wrap gap-3 mt-4">
+                <Link href="/services" className="jl-btn jl-btn--primary">
+                  View Our Services →
+                </Link>
+                <Link href="/plan-your-trip" className="jl-btn jl-btn--outline">
+                  Plan Your Trip
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="fit-img inner-hero-portrait position-absolute end-0 reveal reveal-right">
-            <picture>
-              <source srcSet="/assets/images/about/hero-portrait.jpg.webp" type="image/webp" />
-              <img width={233} height={487} src="/assets/images/about/hero-portrait.jpg" className="" alt="" decoding="async" />
-            </picture>
-          </div>
-          <div className="content text-center reveal reveal-bottom">
-            <h2 className="text-26 font-600 c-light-blue mb-lg-5 mb-3">Mission</h2>
-            <div className="desc mt-50 text-60 font-500 c-dark-blue">
-              <p>
-                Delivering <strong>the most reliable, high-quality, and cost-effective</strong> travel&#x2028;solutions tailored to our customers’ needs.
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section className="jl-section jl-section--cream">
+        <div className="jl-container">
+          <div className="jl-section-header">
+            <div style={{ maxWidth: '640px' }}>
+              <span className="jl-eyebrow">Our Values</span>
+              <h2 className="jl-h2">
+                Integrity at the Heart of <span className="jl-text-accent">Everything We Do</span>
+              </h2>
+              <p className="jl-lead mt-3 mb-0">
+                We prioritise honesty, transparency, and ethical conduct in every aspect of our business, ensuring
+                trust and accountability in all our actions.
               </p>
             </div>
           </div>
+
+          <div className="row g-4 align-items-stretch mb-4">
+            <div className="col-12 col-lg-5">
+              <img
+                src="/assets/images/about/values-left.jpg"
+                alt="Client consultation"
+                className="w-100 h-100"
+                style={{ minHeight: '280px', maxHeight: '380px', objectFit: 'cover', borderRadius: '22px' }}
+              />
+            </div>
+            <div className="col-12 col-lg-7">
+              <img
+                src="/assets/images/about/values-right.jpg"
+                alt="Global travel destinations"
+                className="w-100 h-100"
+                style={{ minHeight: '280px', maxHeight: '380px', objectFit: 'cover', borderRadius: '22px' }}
+              />
+            </div>
+          </div>
+
+          <div className="jl-grid-4">
+            {CORE_VALUES.map((val) => (
+              <div key={val.num} className="jl-pillar-card">
+                <span className="jl-eyebrow mb-2">{val.num}</span>
+                <h3 className="jl-h3 mb-2" style={{ fontSize: '19px' }}>
+                  {val.title}
+                </h3>
+                <p className="mb-0" style={{ fontSize: '14.5px', color: '#525475' }}>
+                  {val.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="our-vision" className="pad-30 pad-sm-20 mb-170">
-        <div className="row position-relative">
-          <div className="col-11">
-            <div
-              className="inner reveal reveal-left"
-              style={{ backgroundImage: "url('/assets/images/about/vision-bg.jpg')" }}
-            />
-          </div>
-          <div className="content position-absolute c-white reveal reveal-bottom">
-            <div className="row">
-              <h2 className="text-40 font-500">OUR VISION</h2>
-            </div>
-            <div className="row">
-              <h2 className="text-25 font-500 mb-0">
-                <p>
-                  To become <strong>the world’s leading travel agency</strong> by delivering continuous{' '}
-                  <strong>innovation, exceptional service, and unmatched value</strong>.
-                </p>
+      {/* Experience & Expertise */}
+      <section className="jl-section jl-section--navy">
+        <div className="jl-container">
+          <div className="jl-section-header">
+            <div style={{ maxWidth: '660px' }}>
+              <span className="jl-eyebrow jl-eyebrow--light">Experience &amp; Expertise</span>
+              <h2 className="jl-h2 text-white">
+                Backed by Decades of <span className="jl-text-accent">Travel Leadership</span>
               </h2>
             </div>
           </div>
-          <div className="fit-img about-vision-square position-absolute reveal reveal-diagonal">
-            <picture>
-              <source srcSet="/assets/images/about/vision-square.jpg.webp" type="image/webp" />
-              <img width={314} height={338} src="/assets/images/about/vision-square.jpg" className="" alt="" decoding="async" />
-            </picture>
-          </div>
-        </div>
-      </section>
 
-      <section id="our-values" className="pad-30 pad-sm-20 pt-100 mb-100">
-        <div className="row">
-          <h2 className="text-40 font-500 reveal reveal-bottom c-dark-blue">OUR VALUES</h2>
-        </div>
-        <div className="row">
-          <div className="col-md-5 col-12 overflow-hidden">
-            <div className="our-values-left reveal reveal-left c-dark-blue">
-              <div className="fit-img about-values-left-img mb-md-5 mb-4">
-                <picture>
-                  <source srcSet="/assets/images/about/values-left.jpg.webp" type="image/webp" />
-                  <img width={576} height={378} src="/assets/images/about/values-left.jpg" className="" alt="" decoding="async" />
-                </picture>
-              </div>
-              <div className="text-25 font-500 desc mb-4 mb-md-0">
-                <p>
-                  Our company is unwavering in its commitment to our core values, with{' '}
-                  <strong>integrity at the heart of everything we do</strong>. We prioritise{' '}
-                  <strong>honesty, transparency, and ethical conduct</strong> in every aspect of our business, ensuring{' '}
-                  <strong>trust and accountability in all our actions</strong>.
-                </p>
-              </div>
+          <div className="jl-grid-4 mb-5">
+            <div className="jl-stat-box">
+              <div className="jl-stat-num">27+</div>
+              <div style={{ color: 'rgba(255,255,255,0.82)', fontSize: '15px' }}>Travel Consultants Worldwide</div>
+            </div>
+            <div className="jl-stat-box">
+              <div className="jl-stat-num">430+</div>
+              <div style={{ color: 'rgba(255,255,255,0.82)', fontSize: '15px' }}>Contracted Vessels</div>
+            </div>
+            <div className="jl-stat-box">
+              <div className="jl-stat-num">60,000+</div>
+              <div style={{ color: 'rgba(255,255,255,0.82)', fontSize: '15px' }}>Tickets Issued Annually</div>
+            </div>
+            <div className="jl-stat-box">
+              <div className="jl-stat-num">#6185</div>
+              <div style={{ color: 'rgba(255,255,255,0.82)', fontSize: '15px' }}>Registered DTS Licence</div>
             </div>
           </div>
-          <div className="col-md-7 col-12 overflow-hidden d-flex justify-content-lg-end justify-content-start">
-            <div className="our-values-right reveal reveal-right">
-              <div className="fit-img about-values-right-img mb-5">
-                <picture>
-                  <source srcSet="/assets/images/about/values-right.jpg.webp" type="image/webp" />
-                  <img width={747} height={491} src="/assets/images/about/values-right.jpg" className="" alt="" decoding="async" />
-                </picture>
-              </div>
+
+          <div className="jl-cta-banner">
+            <div style={{ maxWidth: '620px' }}>
+              <span className="jl-eyebrow jl-eyebrow--light">Careers &amp; Partnerships</span>
+              <h3 className="jl-h2 text-white mb-2" style={{ fontSize: 'clamp(24px, 2.6vw, 34px)' }}>
+                Join a Customer-Focused Travel Team
+              </h3>
+              <p className="mb-0" style={{ color: 'rgba(254,248,237,0.84)', fontSize: '15.5px' }}>
+                Whether you are looking to collaborate as a corporate partner or grow your career in travel management,
+                connect with our Karachi office today.
+              </p>
+            </div>
+            <div className="d-flex flex-wrap gap-3">
+              <Link href="/contact-us" className="jl-btn jl-btn--gold">
+                Get in Touch →
+              </Link>
+              <Link href="/" className="jl-btn jl-btn--outline-light">
+                Back to Home
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="experience-expertise" className="c-dark-blue reveal reveal-bottom">
-        <h2 className="text-25 font-600 mb-0 line-height1">A wealth of experience and expertise</h2>
-
-        <div className="inner d-flex align-items-center">
-          <div className="number-area d-flex align-items-end">
-            <div className="text-140 font-500 line-height1 number">27</div>
-            <div className="text-18 font-500 number-title ms-4">Τravel Consultants&#x2028;Worldwide</div>
-          </div>
-          <div className="desc text-24 font-400">
-            Joyland Travel &amp; Tours (DTS Licence No. 6185), headquartered at Balad Trade Center-II (BTC-2), Bahadurabad, Karachi, is ideally positioned to address customers’ requirements with flexibility and speed of service while securing competitive airfares and curated tour packages worldwide.
-          </div>
-        </div>
-        <div className="pb-100 hr" />
-      </section>
-
-      <section id="global-presence" className="pad-20 z-index-1 pad-block-220 overflow-hidden bg-dark-blue">
-        <div className="inner text-center mx-auto">
-          <h2 className="c-light-blue text-24 font-600 mb-3">Careers</h2>
-          <div className="c-white text-80 font-500 line-height1-2 split-text">
-            <p>
-              Join our team and be part of a <strong>dynamic, customer-focused travel agency</strong> dedicated to delivering{' '}
-              <strong>exceptional experiences</strong>. Whether you’re an experienced travel expert or looking to start your career in the industry, we offer{' '}
-              <strong>exciting opportunities to grow and thrive</strong> in a fast-paced, <strong>rewarding environment</strong>.
-            </p>
-          </div>
-          <div className="d-flex justify-content-center">
-            <Link href="/" className="d-flex button-wrapper style2">
-              <span className="button line-height1 d-flex align-items-center justify-content-center position-relative text-18 c-dark-blue font-500">
-                BACK TO HOME
-              </span>
-              <span className="arrow-wrapper position-relative">
-                <span className="border-radius-50 arrow position-absolute overflow-hidden">
-                  <svg width="32" height="31" viewBox="0 0 32 31" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      d="M0.128623 29.7035C0.135944 29.4942 0.227379 29.2991 0.380241 29.1584L28.3609 2.2776L17.4936 2.05973C17.2779 2.05853 17.0703 1.96997 16.9203 1.8138C16.7702 1.65762 16.6901 1.44659 16.6975 1.23105C16.7157 0.790673 17.0852 0.444861 17.5257 0.459942L30.2021 0.714079C30.2899 0.70021 30.3805 0.702027 30.4677 0.719403L31.1239 0.732558L31.1107 1.39185C31.1245 1.47965 31.1228 1.56714 31.1054 1.65431L30.8513 14.3308C30.8486 14.6183 30.6933 14.884 30.4404 15.0258C30.1875 15.1646 29.8813 15.1584 29.6342 15.0097C29.3872 14.8578 29.2426 14.5861 29.2515 14.2987L29.4693 3.43138L1.48866 30.3122C1.25268 30.545 0.901353 30.6068 0.600836 30.4726C0.297195 30.3383 0.109484 30.0345 0.128623 29.7035Z"
-                      fill="#262262"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <SiteFooter backgroundImage="/assets/images/travel-packages/footer-bg.png" />
+      <SiteFooter />
     </PageShell>
   );
 }

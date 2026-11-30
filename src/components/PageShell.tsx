@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { ensureLenis, runCommonAnimations, runHomeAnimations, waitForGlobals } from '@/lib/animations';
+import { runCommonAnimations, runHomeAnimations, waitForGlobals } from '@/lib/animations';
 
 interface PageShellProps {
   wrapperId?: string;
@@ -27,11 +27,10 @@ export default function PageShell({
     let cleanupCommon: (() => void) | void;
     let cleanupExtra: (() => void) | void;
 
-    const required = ['gsap', 'ScrollTrigger', 'SplitText', 'Lenis'];
+    const required = ['gsap', 'ScrollTrigger', 'SplitText'];
     const cancelWait = waitForGlobals(required, () => {
-      const lenis = ensureLenis();
-      if (lenis && !window.location.hash) {
-        lenis.scrollTo(0, { immediate: true });
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
       }
       if (isHome) {
         cleanupHome = runHomeAnimations();
@@ -54,8 +53,10 @@ export default function PageShell({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHome]);
 
+  const isRevamp = bodyClass.includes('jl-site');
+
   return (
-    <div id={wrapperId} className="body-wrapper position-relative overflow-hidden">
+    <div id={wrapperId} className={`body-wrapper position-relative ${isRevamp ? '' : 'overflow-hidden'}`}>
       {children}
     </div>
   );

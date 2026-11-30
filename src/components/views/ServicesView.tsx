@@ -5,449 +5,341 @@ import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { initVerticalSwiper, waitForGlobals } from '@/lib/animations';
 
-const ACCORDION_ITEMS = [
+const SERVICE_CATEGORIES = [
   {
-    title: 'EXECUTIVE TRAVEL',
-    desc: 'Executive travel should feel effortless. That’s why our core services are designed to take the stress out of every trip. At Joyland Travel & Tours, we handle the details — from premium flight and hotel arrangements to smooth, end‑to‑end travel coordination — so your executives can stay focused on what matters most.',
+    id: 'executive',
+    title: 'Executive Travel',
+    tagline: 'Effortless Corporate & VIP Coordination',
+    desc: 'Executive travel should feel effortless. At Joyland Travel & Tours, we handle every detail — from premium flights and hotel arrangements to end-to-end itinerary coordination and 24/7 disruption support — so your leadership team stays focused on what matters most.',
+    highlights: ['Dedicated travel desk & traveller profiles', 'Flexible corporate fares & priority changes', 'Lounge, visa & chauffeur coordination'],
     img: '/assets/images/services/acc-exec.jpg',
-    webp: '/assets/images/services/acc-exec.jpg.webp',
     href: '/plan-your-trip?option=Executive%20Travel',
   },
   {
-    title: 'FLIGHTS',
-    desc: 'Enjoy flexible flight options for every journey, whether you’re booking a one-way, round-trip, or multi-city adventure. With unbeatable airfare deals across a vast network of airlines and destinations, we offer the best options that fit your schedule and budget. Our effortless booking process, combined with 24/7 support, ensures a smooth experience from start to finish.',
+    id: 'flights',
+    title: 'Air Ticketing & Flights',
+    tagline: 'One-Way, Round-Trip, Multi-City & Marine Fares',
+    desc: 'Enjoy flexible flight options for every journey across a vast network of international and domestic airlines. Our ticketing specialists evaluate routes, fare rules, and upgrade windows while giving you 24/7 emergency rebooking support.',
+    highlights: ['Global & domestic airline ticketing', 'Competitive maritime & crew fares', '24/7 rebooking & emergency flight desk'],
     img: '/assets/images/services/acc-flights.jpg',
     href: '/plan-your-trip?option=Flights',
   },
   {
-    title: 'HOTELS',
-    desc: 'Discover a wide range of accommodations and travel options that cater to both business and leisure travellers. Whether you’re sailing across the seas for a corporate event, flying to a remote destination for business, or relaxing on a vacation getaway, we provide the perfect blend of comfort, functionality, and convenience.',
+    id: 'hotels',
+    title: 'Hotels & Stays',
+    tagline: 'Comfort, Proximity & Corporate Value Worldwide',
+    desc: 'Discover handpicked 3-star to 5-star hotels, Haramain proximity stays, and business residences tailored for corporate delegations, family vacations, and group retreats across global destinations.',
+    highlights: ['Makkah & Madinah Haram-proximity hotels', 'Business-district & resort partnerships', 'Group room blocks & flexible check-ins'],
     img: '/assets/images/services/acc-hotels.jpg',
     href: '/plan-your-trip?option=Hotels',
   },
   {
-    title: 'LOGISTICS',
-    desc: 'Experience seamless logistics solutions tailored for both business and personal needs. Whether you’re shipping products for your company or managing a personal move, our efficient services offer the perfect blend of reliability, speed, and affordability.',
+    id: 'logistics',
+    title: 'Logistics & Visas',
+    tagline: 'Visas, Transfers & Seamless Ground Support',
+    desc: 'Experience end-to-end ground coordination: visit & tourist visa file guidance, airport meet-and-greet, private transfers, travel insurance, and customized group logistics tailored for both business and personal travel.',
+    highlights: ['Visit, tourist & Umrah visa guidance', 'Airport transfers & chauffeur transport', 'Group & personal travel logistics'],
     img: '/assets/images/services/acc-logistics.jpg',
     href: '/plan-your-trip?option=Logistics',
   },
 ];
 
-export default function ServicesView() {
-  const [activeAccordion, setActiveAccordion] = useState(0);
+const VALUE_ADDED_SERVICES = [
+  {
+    num: '01',
+    title: 'Personalised Travel Planning',
+    desc: 'Custom itineraries tailored to your schedule, preferences, and budget.',
+    img: '/assets/images/services/value-1.jpg',
+  },
+  {
+    num: '02',
+    title: 'Transfers & Ground Transport',
+    desc: 'Airport transfers, chauffeur services, car rentals, and inter-city shuttles.',
+    img: '/assets/images/services/value-2.png',
+  },
+  {
+    num: '03',
+    title: 'Exclusive Access & Deals',
+    desc: 'Negotiated fare promotions, cabin upgrades, and early check-in privileges.',
+    img: '/assets/images/services/value-3.png',
+  },
+  {
+    num: '04',
+    title: 'Comprehensive Travel Insurance',
+    desc: 'Coverage options for trip cancellations, medical emergencies, and baggage.',
+    img: '/assets/images/services/value-4.png',
+  },
+  {
+    num: '05',
+    title: 'Group Travel Arrangements',
+    desc: 'Seamless logistics and negotiated group rates for delegations and families.',
+    img: '/assets/images/services/value-5.png',
+  },
+  {
+    num: '06',
+    title: 'Expert Visa & Destination Advice',
+    desc: 'Practical guidance on passport requirements, visa applications, and entry rules.',
+    img: '/assets/images/services/value-6.jpg',
+  },
+  {
+    num: '07',
+    title: 'Loyalty & Rewards Programmes',
+    desc: 'Frequent-flyer mileage tracking and airline/hotel partner benefits on every trip.',
+    img: '/assets/images/services/value-7.jpg',
+  },
+];
 
-  const handleReady = () => {
-    let cleanupSwiper: (() => void) | undefined;
-    const cancelWait = waitForGlobals(['Swiper'], () => {
-      cleanupSwiper = initVerticalSwiper();
-    });
-    return () => {
-      cancelWait();
-      if (cleanupSwiper) cleanupSwiper();
-    };
-  };
+export default function ServicesView() {
+  const [selectedId, setSelectedId] = useState('executive');
+  const activeService = SERVICE_CATEGORIES.find((s) => s.id === selectedId) || SERVICE_CATEGORIES[0];
 
   return (
-    <PageShell
-      bodyClass="wp-singular page-template page-template-template-services page-template-template-services-php page page-id-154 wp-custom-logo wp-theme-columbus-travel"
-      onReady={handleReady}
-    >
+    <PageShell bodyClass="jl-site">
       <SiteHeader />
 
       {/* Inner Hero */}
-      <section id="inner-hero" className="pad-30 pad-sm-20 mt-170 position-relative">
-        <div className="inner d-flex h-100 align-items-center justify-content-center position-relative">
-          <div className="fit-img inner-hero-square position-absolute start-0 reveal reveal-left">
-            <picture>
-              <source srcSet="/assets/images/services/hero-square.jpg.webp" type="image/webp" />
-              <img width={230} height={230} src="/assets/images/services/hero-square.jpg" alt="" decoding="async" />
-            </picture>
-          </div>
-          <div className="fit-img inner-hero-landscape position-absolute reveal reveal-top">
-            <picture>
-              <source srcSet="/assets/images/services/hero-landscape.png.webp" type="image/webp" />
-              <img width={350} height={135} src="/assets/images/services/hero-landscape.png" alt="" decoding="async" />
-            </picture>
-          </div>
-          <div className="fit-img inner-hero-portrait position-absolute end-0 reveal reveal-right">
-            <picture>
-              <source srcSet="/assets/images/services/hero-portrait.png.webp" type="image/webp" />
-              <img width={233} height={487} src="/assets/images/services/hero-portrait.png" alt="" decoding="async" />
-            </picture>
-          </div>
-          <div className="content text-center reveal reveal-bottom">
-            <h2 className="text-26 font-600 c-light-blue mb-lg-5 mb-3">Services</h2>
-            <div className="desc mt-50 text-60 font-500 c-dark-blue">
-              <p>
-                Joyland Travel &amp; Tours provides
-                <br />
-                <span style={{ color: '#27aae1' }}>customised, value-driven travel </span>
-                <br />
-                <span style={{ color: '#27aae1' }}>solutions</span> that cover
-                <br />
-                every detail from flights and hotels
-                <br />
-                to logistics and expert support.
+      <section className="jl-page-hero">
+        <div className="jl-container">
+          <div className="jl-page-hero-grid">
+            <div>
+              <span className="jl-eyebrow jl-eyebrow--light">Our Services · Joyland Travel &amp; Tours</span>
+              <h1 className="jl-h1 text-white">
+                Customised, <span className="jl-text-accent">Value-Driven</span> Travel Solutions
+              </h1>
+              <p className="jl-hero-sub">
+                From worldwide air ticketing and hotel stays to Umrah packages, visa consultancy, and corporate travel
+                logistics — every detail is handled by our Karachi team.
               </p>
+              <div className="d-flex flex-wrap gap-3">
+                <Link href="/plan-your-trip" className="jl-btn jl-btn--gold">
+                  Request a Quote →
+                </Link>
+                <a href="tel:+923343761321" className="jl-btn jl-btn--outline-light">
+                  Call 0334-3761321
+                </a>
+              </div>
+            </div>
+
+            <div className="jl-page-hero-media">
+              <img src="/assets/images/services/hero-square.jpg" alt="Executive travel" />
+              <img src="/assets/images/services/hero-portrait.png" alt="Aviation & ticketing" />
+              <img
+                src="/assets/images/services/hero-landscape.png"
+                alt="Global travel network"
+                style={{ gridColumn: 'span 2', height: '150px' }}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* More About Us Section */}
-      <section id="services-about-us" className="pad-inline-40 position-relative">
-        <div className="container-fluid">
-          <div className="row">
-            <div className="col-12">
-              <div className="services-about-us-title text-center font-600 text-26 c-ciel pad-block-20 reveal reveal-bottom">
-                More about us
-              </div>
+      {/* Interactive Service Explorer */}
+      <section className="jl-section jl-section--white" id="services-explorer">
+        <div className="jl-container">
+          <div className="jl-section-header">
+            <div style={{ maxWidth: '640px' }}>
+              <span className="jl-eyebrow">Core Pillars</span>
+              <h2 className="jl-h2">
+                Explore Our <span className="jl-text-accent">Specialized Services</span>
+              </h2>
             </div>
           </div>
-          <div className="row">
-            <div className="col-12 col-lg-4">
-              <div className="about-item-1 reveal reveal-left pad-block-30 pad-inline-100">
-                <div className="fit-img overflow-hidden about-item-image">
-                  <picture>
-                    <source srcSet="/assets/images/services/about-1.jpg.webp" type="image/webp" />
-                    <img width={286} height={359} src="/assets/images/services/about-1.jpg" alt="" decoding="async" />
-                  </picture>
-                </div>
-                <div className="about-item-desc pad-block-60 font-400 text-25 c-dark-blue line-height1-2">
-                  <p>
-                    From group travel to hotel accommodations and ground transportation,{' '}
-                    <span style={{ color: '#27aae1' }}>we manage it all </span>
-                    <span style={{ color: '#27aae1' }}>with precision</span>. Traveller profiles ensure we remember your preferences and loyalty memberships,{' '}
-                    <span style={{ color: '#27aae1' }}>delivering a </span>
-                    <span style={{ color: '#27aae1' }}>smooth, personalised journey </span>
-                    <span style={{ color: '#27aae1' }}>every time.</span>
-                  </p>
-                </div>
-              </div>
-            </div>
 
-            <div className="col-12 col-lg-4">
-              <div className="about-item-2 reveal reveal-bottom">
-                <div className="fit-img overflow-hidden about-item-image">
-                  <picture>
-                    <source srcSet="/assets/images/services/about-2.jpg.webp" type="image/webp" />
-                    <img width={436} height={550} src="/assets/images/services/about-2.jpg" alt="" decoding="async" />
-                  </picture>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-12 col-lg-4">
-              <div className="about-item-3 reveal reveal-right pad-block-30 pad-inline-100">
-                <div className="fit-img overflow-hidden about-item-image">
-                  <picture>
-                    <source srcSet="/assets/images/services/about-3.jpg.webp" type="image/webp" />
-                    <img width={286} height={359} src="/assets/images/services/about-3.jpg" alt="" decoding="async" />
-                  </picture>
-                </div>
-                <div className="about-item-desc pad-block-60 font-400 text-25 c-dark-blue line-height1-2">
-                  <p>
-                    We offer a range of fare options to help you evaluate routes and pricing,{' '}
-                    <span style={{ color: '#27aae1' }}>while securing exclusive </span>
-                    <span style={{ color: '#27aae1' }}>deals, premium upgrades, early&nbsp; </span>
-                    <span style={{ color: '#27aae1' }}>check-ins, and comprehensive </span>
-                    <span style={{ color: '#27aae1' }}>travel insurance.</span> Our 24/7 emergency service provides reliable support for last-minute changes, unexpected stops, or re-bookings, so{' '}
-                    <span style={{ color: '#27aae1' }}>you’re never on&nbsp; </span>
-                    <span style={{ color: '#27aae1' }}>your own</span>.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Value Added Services Vertical Swiper */}
-      <section id="our-service-values" className="">
-        <div className="row">
-          <div className="col-12">
-            <h2 className="text-55 c-dark-blue font-600 pad-inline-60 pb-40 reveal reveal-bottom mb-4 mb-lg-5">
-              Our Value Added Services Include:
-            </h2>
-            <div className="vertical-swiper-buttons position-relative d-flex align-items-center justify-content-end pe-4 pe-lg-5 mb-3 mb-lg-4 reveal reveal-right">
-              <div className="swiper-button-next" tabIndex={0} role="button" aria-label="Next slide">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 77" fill="none">
-                  <mask id="mask0_1193_609" maskUnits="userSpaceOnUse" x="11" y="11" width="55" height="55">
-                    <circle cx="38.1748" cy="38.1748" r="27" transform="rotate(133.755 38.1748 38.1748)" fill="#EAE4DA" />
-                  </mask>
-                  <g mask="url(#mask0_1193_609)">
-                    <path
-                      d="M39.0559 21.0415C39.1755 21.1643 39.239 21.3287 39.2357 21.4987L39.2892 53.2447L45.5671 46.9456C45.6898 46.8189 45.8597 46.7462 46.0368 46.7459C46.214 46.7456 46.3841 46.8177 46.5073 46.944C46.7572 47.204 46.7525 47.618 46.4944 47.8698L39.1714 55.2175C39.1299 55.2772 39.0776 55.3297 39.018 55.3714L38.6389 55.7518L38.2568 55.3709C38.1971 55.3294 38.1463 55.2789 38.1047 55.2193L30.757 47.8963C30.5885 47.7321 30.5194 47.4899 30.5787 47.2602C30.6398 47.0323 30.8167 46.8548 31.0444 46.7929C31.2739 46.7329 31.5163 46.8012 31.6811 46.969L37.9802 53.2469L37.9267 21.5009C37.9226 21.2297 38.0849 20.9871 38.3343 20.8854C38.5854 20.782 38.8712 20.8429 39.0559 21.0415Z"
-                      fill="#262262"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <div className="swiper-button-prev" tabIndex={0} role="button" aria-label="Previous slide">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 77" fill="none">
-                  <mask id="mask0_1192_849" maskUnits="userSpaceOnUse" x="11" y="11" width="55" height="55">
-                    <circle cx="27" cy="27" r="27" transform="matrix(-0.691575 -0.722305 -0.722305 0.691575 76.3495 39.0045)" fill="#EAE4DA" />
-                  </mask>
-                  <g mask="url(#mask0_1192_849)">
-                    <path
-                      d="M39.0559 55.308C39.1755 55.1852 39.239 55.0208 39.2357 54.8508L39.2892 23.1048L45.5671 29.4039C45.6898 29.5307 45.8597 29.6033 46.0368 29.6036C46.214 29.6039 46.3841 29.5318 46.5073 29.4055C46.7572 29.1455 46.7525 28.7315 46.4944 28.4797L39.1714 21.132C39.1299 21.0723 39.0776 21.0198 39.018 20.9781L38.6389 20.5977L38.2568 20.9786C38.1971 21.0201 38.1463 21.0706 38.1047 21.1302L30.757 28.4532C30.5885 28.6174 30.5194 28.8596 30.5787 29.0893C30.6398 29.3172 30.8167 29.4947 31.0444 29.5566C31.2739 29.6166 31.5163 29.5483 31.6811 29.3805L37.9802 23.1026L37.9267 54.8486C37.9226 55.1198 38.0849 55.3624 38.3343 55.4641C38.5854 55.5675 38.8712 55.5066 39.0559 55.308Z"
-                      fill="#262262"
-                    />
-                  </g>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="row px-0">
-          <div className="col-12">
-            <div className="swiper our-service-values-swiper reveal reveal-right" data-slides="5">
-              <div className="swiper-wrapper">
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">01</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content odd">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">Personalised Travel Planning</h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          Custom itineraries <span style={{ color: '#27aae1' }}>tailored to a traveller’s preferences and budget.</span>
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-1.jpg.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-1.jpg" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">02</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content even">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">
-                        Transfers and Transportation Services
-                      </h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          Arranging <span style={{ color: '#27aae1' }}>airport transfers, chauffeur services, car rentals, and local transportation.</span>
-                          <br />
-                          Offering shuttle services or transport within destinations.
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-2.png.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-2.png" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">03</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content odd">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">Exclusive Access and Deals</h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          <span style={{ color: '#27aae1' }}>Special discounts, promotions, and packages</span> available only to agency clients.
-                          <br />
-                          Exclusive <span style={{ color: '#27aae1' }}>upgrades</span> (e.g., premium cabins, early check-in).
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-3.png.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-3.png" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">04</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content even">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">Travel Insurance</h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          Offering comprehensive travel insurance options covering{' '}
-                          <span style={{ color: '#27aae1' }}>trip cancellations, medical&nbsp;emergencies, lost luggage, etc.</span>
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-4.png.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-4.png" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">05</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content odd">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">Group Travel Arrangements</h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          Organising <span style={{ color: '#27aae1' }}>trips for large groups</span>, as well as negotiating{' '}
-                          <span style={{ color: '#27aae1' }}>special rates for group bookings</span> and ensuring{' '}
-                          <span style={{ color: '#27aae1' }}>smooth coordination of logistics.</span>
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-5.png.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-5.png" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">06</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content even">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">Expert Advice And Guidance</h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          In-depth knowledge of destinations, local customs, and travel regulations.&nbsp; Assistance with navigating complex itineraries or multi-destination trips. Visa and passport guidance, including helping with applications.
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-6.jpg.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-6.jpg" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="swiper-slide">
-                  <div className="our-service-value d-flex position-relative justify-content-start">
-                    <span className="d-inline-flex align-items-start justify-content-center px-3 py-5 c-baby-blue font-600">07</span>
-                    <div className="d-inline-flex position-relative flex-wrap p-4 p-lg-5 service-content odd">
-                      <h3 className="service-title text-55 font-500 c-dark-blue w-100 mb-3 mb-lg-4">Loyalty And Rewards Programmes</h3>
-                      <div className="service-desc c-dark-blue text-24 w-100">
-                        <p>
-                          Assisting clients in establishing memberships with airline loyalty programmes and ensuring that these memberships are consistently included in their bookings to accumulate points. Partnerships with airlines, hotel chains, or other service providers to offer exclusive benefits.
-                        </p>
-                      </div>
-                      <div className="fit-img service-item-img mb-4 pb-2 position-absolute transition">
-                        <picture>
-                          <source srcSet="/assets/images/services/value-7.jpg.webp" type="image/webp" />
-                          <img width={262} height={349} src="/assets/images/services/value-7.jpg" alt="" decoding="async" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* General Description SplitText */}
-      <section id="general-desc-text" className="position-relative pad-block-170 pad-inline-40 z-index-1">
-        <div className="container-fluid">
-          <div className="row">
-            <div className="col-12">
-              <div className="general-desc c-dark-blue text-60 font-400 text-center d-flex flex-wrap align-items-center justify-content-center split-text">
-                <p>
-                  Whether it’s a tailored itinerary, visa assistance, or complex multi-stop travel planning, we take{' '}
-                  <span style={{ color: '#27aae1' }}>full ownership of your travel arrangements</span>, delivering a seamless experience{' '}
-                  <span style={{ color: '#27aae1' }}>from start to finish</span>.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Us Section */}
-      <section id="whyus-section" className="position-relative pad-block-270 pad-inline-40 bg-dark-blue z-index-1">
-        <div className="container-fluid">
-          <div className="row">
-            <div className="col-12">
-              <h2 className="whyus-title c-ciel text-26 font-600 text-center mb-3 reveal reveal-bottom">Why Us?</h2>
-            </div>
-            <div className="col-12">
-              <div className="whyus-desc c-white text-60 font-400 text-center d-flex flex-wrap align-items-center justify-content-center split-text">
-                <p>
-                  With us, you get <span style={{ color: '#27aae1' }}>more than just bookings</span> — you get
-                  <br />
-                  <span style={{ color: '#27aae1' }}>expert care, dependable service, and complete peace of mind</span>. With us, you’ll have a dedicated point of contact who offers{' '}
-                  <span style={{ color: '#27aae1' }}>fast response times and personalised, one-stop</span> service.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Explore Accordion Section */}
-      <section className="news news-has-overlay z-index-1">
-        <div
-          className="bg-cover"
-          style={{ backgroundAttachment: 'fixed', backgroundImage: "url('/assets/images/services/explore-bg.png')" }}
-        >
-          <h2 className="service-title text-100 font-500 c-white pad-inline-60 pad-block-80 pb-0 mb-0">Explore</h2>
-          <div className="services-accordion-wrapper position-relative pad-block-80 pad-inline-60 reveal reveal-bottom">
-            {ACCORDION_ITEMS.map((item, idx) => (
-              <div
-                key={item.title}
-                className={`service-accordion${activeAccordion === idx ? ' is-active' : ''}`}
-                onClick={() => setActiveAccordion(idx)}
+          <div className="jl-tabs" role="tablist" aria-label="Service Categories">
+            {SERVICE_CATEGORIES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={selectedId === item.id}
+                className={`jl-tab-btn${selectedId === item.id ? ' is-active' : ''}`}
+                onClick={() => setSelectedId(item.id)}
               >
-                <div className="inner d-flex justify-content-between c-dark-blue position-relative">
-                  <div className="left font-500">
-                    <div className="text-55 mb-50">{item.title}</div>
-                    <div className="text-22">{item.desc}</div>
-                  </div>
-                  <div className="right d-flex justify-content-between">
-                    <div className="fit-img accordion-img overflow-hidden">
-                      {item.webp ? (
-                        <picture>
-                          <source srcSet={item.webp} type="image/webp" />
-                          <img width={244} height={252} src={item.img} alt="" decoding="async" />
-                        </picture>
-                      ) : (
-                        <img width={244} height={252} src={item.img} alt="" decoding="async" />
-                      )}
-                    </div>
-                    <Link
-                      className="service-link circle bg-dark-blue border-radius-50 d-flex align-items-center justify-content-center"
-                      href={item.href}
-                    >
-                      <svg width="47" height="46" viewBox="0 0 47 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M0.00240592 44.2112C0.0134744 43.8948 0.151706 43.5999 0.382803 43.3871L42.6841 2.74861L26.2548 2.41923C25.9288 2.41742 25.6149 2.28354 25.388 2.04743C25.1612 1.81133 25.04 1.49228 25.0513 1.16643C25.0788 0.500668 25.6375 -0.022131 26.3033 0.000668855L45.4676 0.384873C45.6004 0.363906 45.7373 0.366653 45.8691 0.392923L46.8611 0.41281L46.8411 1.40952C46.8621 1.54226 46.8595 1.67453 46.8332 1.80632L46.449 20.9706C46.445 21.4053 46.2101 21.807 45.8278 22.0214C45.4455 22.2312 44.9826 22.2219 44.609 21.997C44.2356 21.7674 44.017 21.3566 44.0304 20.9221L44.3598 4.49289L2.05852 45.1314C1.70177 45.4834 1.17062 45.5767 0.7163 45.3739C0.257254 45.1709 -0.0265275 44.7115 0.00240592 44.2112Z"
-                          fill="#EAE4DA"
-                        />
-                      </svg>
-                    </Link>
-                  </div>
+                {item.title}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="bg-white border p-4 p-md-5"
+            style={{
+              borderRadius: '24px',
+              borderColor: 'rgba(38,34,98,0.12)',
+              boxShadow: '0 18px 46px rgba(21,18,61,0.08)',
+              background: '#fef8ed',
+            }}
+          >
+            <div className="row align-items-center g-4">
+              <div className="col-12 col-lg-6">
+                <span className="jl-eyebrow jl-eyebrow--gold">{activeService.tagline}</span>
+                <h3 className="jl-h2 mb-3">{activeService.title}</h3>
+                <p className="jl-lead mb-4">{activeService.desc}</p>
+                <ul className="list-unstyled d-grid gap-2 mb-4" style={{ color: '#262262', fontSize: '15px' }}>
+                  {activeService.highlights.map((h) => (
+                    <li key={h} className="d-flex align-items-center gap-2 fw-medium">
+                      <span
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          borderRadius: '50%',
+                          background: 'rgba(39,170,225,0.16)',
+                          color: '#27aae1',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                        }}
+                      >
+                        ✓
+                      </span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <div className="d-flex flex-wrap gap-3">
+                  <Link href={activeService.href} className="jl-btn jl-btn--primary">
+                    Book / Request {activeService.title} →
+                  </Link>
+                  <Link href="/travel-packages" className="jl-btn jl-btn--outline">
+                    Browse Packages
+                  </Link>
                 </div>
               </div>
+              <div className="col-12 col-lg-6">
+                <img
+                  src={activeService.img}
+                  alt={activeService.title}
+                  className="w-100"
+                  style={{ height: '380px', objectFit: 'cover', borderRadius: '20px' }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* More About Our Service Approach */}
+      <section className="jl-section jl-section--cream">
+        <div className="jl-container">
+          <div className="jl-section-header jl-section-header--center">
+            <span className="jl-eyebrow">End-to-End Care</span>
+            <h2 className="jl-h2">
+              Personalised Support <span className="jl-text-accent">Every Step of the Way</span>
+            </h2>
+          </div>
+
+          <div className="row g-4 align-items-center">
+            <div className="col-12 col-lg-4">
+              <div className="jl-pillar-card h-100">
+                <img
+                  src="/assets/images/services/about-1.jpg"
+                  alt="Group travel coordination"
+                  className="w-100 mb-3"
+                  style={{ height: '240px', objectFit: 'cover', borderRadius: '14px' }}
+                />
+                <h3 className="jl-h3 mb-2" style={{ fontSize: '19px' }}>
+                  Traveller Profiles &amp; Precision
+                </h3>
+                <p className="mb-0" style={{ fontSize: '14.5px', color: '#525475' }}>
+                  From group travel to hotel accommodations and ground transportation, we manage it all with precision
+                  — remembering your preferences and loyalty memberships for a smooth journey every time.
+                </p>
+              </div>
+            </div>
+
+            <div className="col-12 col-lg-4">
+              <img
+                src="/assets/images/services/about-2.jpg"
+                alt="Curated travel lifestyle"
+                className="w-100"
+                style={{ height: '420px', objectFit: 'cover', borderRadius: '22px' }}
+              />
+            </div>
+
+            <div className="col-12 col-lg-4">
+              <div className="jl-pillar-card h-100">
+                <img
+                  src="/assets/images/services/about-3.jpg"
+                  alt="24/7 emergency travel support"
+                  className="w-100 mb-3"
+                  style={{ height: '240px', objectFit: 'cover', borderRadius: '14px' }}
+                />
+                <h3 className="jl-h3 mb-2" style={{ fontSize: '19px' }}>
+                  24/7 Emergency Support
+                </h3>
+                <p className="mb-0" style={{ fontSize: '14.5px', color: '#525475' }}>
+                  We evaluate routes and pricing while securing exclusive deals, upgrades, early check-ins, and travel
+                  insurance — backed by 24/7 emergency re-booking support so you’re never on your own.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Value Added Services Grid */}
+      <section className="jl-section jl-section--white">
+        <div className="jl-container">
+          <div className="jl-section-header">
+            <div style={{ maxWidth: '660px' }}>
+              <span className="jl-eyebrow jl-eyebrow--gold">Value Added Services</span>
+              <h2 className="jl-h2">
+                7 Ways We Elevate <span className="jl-text-accent">Every Journey</span>
+              </h2>
+            </div>
+          </div>
+
+          <div className="jl-grid-3">
+            {VALUE_ADDED_SERVICES.map((item) => (
+              <article key={item.num} className="jl-service-card">
+                <div className="jl-service-thumb" style={{ height: '190px' }}>
+                  <img src={item.img} alt={item.title} />
+                  <span
+                    className="jl-badge jl-badge--gold"
+                    style={{ position: 'absolute', top: '14px', left: '14px' }}
+                  >
+                    {item.num}
+                  </span>
+                </div>
+                <div className="jl-service-body">
+                  <h3 className="jl-h3" style={{ fontSize: '19px' }}>
+                    {item.title}
+                  </h3>
+                  <p className="mb-0 mt-2">{item.desc}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <SiteFooter backgroundImage="/assets/images/services/footer-services-bg.png" />
+      {/* Why Us Navy Band */}
+      <section className="jl-section jl-section--navy">
+        <div className="jl-container">
+          <div className="jl-cta-banner">
+            <div style={{ maxWidth: '660px' }}>
+              <span className="jl-eyebrow jl-eyebrow--light">Why Joyland Travel &amp; Tours?</span>
+              <h2 className="jl-h2 text-white mb-2">More Than Bookings — Complete Peace of Mind</h2>
+              <p className="mb-0" style={{ color: 'rgba(254,248,237,0.85)', fontSize: '16px' }}>
+                Whether it’s a tailored itinerary, Umrah journey, visa assistance, or multi-stop travel planning, you’ll
+                have one dedicated point of contact offering fast response times and dependable one-stop service.
+              </p>
+            </div>
+            <div className="d-flex flex-wrap gap-3">
+              <Link href="/plan-your-trip" className="jl-btn jl-btn--gold">
+                Plan Your Trip →
+              </Link>
+              <Link href="/contact-us" className="jl-btn jl-btn--outline-light">
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
     </PageShell>
   );
 }

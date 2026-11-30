@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-US" style={{ scrollBehavior: 'smooth' }}>
+    <html lang="en-US">
       <head>
         <style
           dangerouslySetInnerHTML={{
@@ -54,6 +54,7 @@ export default function RootLayout({
         <link rel="stylesheet" id="font-br-firma-css" href="/assets/css/font.css" media="all" />
         <link rel="stylesheet" id="style-css" href="/assets/css/main.css" media="all" />
         <link rel="stylesheet" id="static-map-css" href="/assets/css/static-map.css" media="all" />
+        <link rel="stylesheet" id="revamp-css" href="/assets/css/revamp.css" media="all" />
         <link rel="stylesheet" id="wpforms-pro-fields-layout-css" href="/assets/css/wpforms/layout.min.css" media="all" />
         <link
           rel="stylesheet"
@@ -70,14 +71,13 @@ export default function RootLayout({
         <link rel="stylesheet" id="wpforms-modern-full-css" href="/assets/css/wpforms/wpforms-base.min.css" media="all" />
         <link rel="stylesheet" id="wpforms-pro-modern-full-css" href="/assets/css/wpforms/wpforms-pro-base.min.css" media="all" />
       </head>
-      <body className="home wp-singular page-template page-template-template-home page-template-template-home-php page page-id-8 wp-custom-logo wp-theme-columbus-travel">
+      <body className="jl-site">
         {children}
 
         <Script src="/assets/js/jquery-3.7.1.min.js" strategy="beforeInteractive" />
         <Script src="/assets/js/swiper-bundle.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/jquery.magnific-popup.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/lenis.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/gsap.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/ScrollTrigger.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/ScrollToPlugin.min.js" strategy="afterInteractive" />

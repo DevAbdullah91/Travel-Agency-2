@@ -1,106 +1,199 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface SiteFooterProps {
   backgroundImage?: string;
   children?: React.ReactNode;
 }
 
-export default function SiteFooter({
-  backgroundImage = '/assets/images/services/footer-services-bg.png',
-  children,
-}: SiteFooterProps) {
+export default function SiteFooter({ children }: SiteFooterProps) {
   return (
-    <footer id="footer" className="position-relative z-index-1">
-      <div
-        className="inner border-white bg-cover"
-        style={{ backgroundPosition: 'bottom', backgroundImage: `url('${backgroundImage}')` }}
-      >
-        {children}
+    <>
+      {children}
+      <footer className="jl-footer">
+        <div className="jl-container">
+          <div className="jl-footer-grid">
+            {/* Column 1: Brand & Bio */}
+            <div>
+              <Link href="/" className="d-inline-flex align-items-center gap-3 mb-3">
+                <span
+                  style={{
+                    width: '66px',
+                    height: '66px',
+                    borderRadius: '16px',
+                    background: '#ffffff',
+                    padding: '6px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 10px 26px rgba(0, 0, 0, 0.24)',
+                  }}
+                >
+                  <img
+                    src="/assets/images/na-bg.png"
+                    alt="Joyland Travel & Tours"
+                    width={58}
+                    height={58}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  />
+                </span>
+                <span>
+                  <strong className="d-block text-white" style={{ fontSize: '20px', letterSpacing: '-0.01em' }}>
+                    JOYLAND
+                  </strong>
+                  <span style={{ fontSize: '12px', color: '#f59e0b', fontWeight: 600, letterSpacing: '0.12em' }}>
+                    TRAVEL &amp; TOURS
+                  </span>
+                </span>
+              </Link>
 
-        <div className="footer-gradient container-fluid g-0 pad-inline-40 pb-40 pt-80">
-          <div className="row align-items-start justify-content-between">
-            <div className="col-12 col-lg-9">
-              <h2 className="text-24 font-600 c-white">Get in touch</h2>
-              <nav className="social-menu-class">
-                <ul id="menu-social-menu-1" className="social-menu-list">
-                  <li className="menu-item menu-item-type-custom menu-item-object-custom level-1 menu-item-842">
-                    <a href="https://wa.me/923343761321" target="_blank" rel="noopener noreferrer">
-                      WhatsApp
-                    </a>
-                  </li>
-                  <li className="menu-item menu-item-type-custom menu-item-object-custom level-1 menu-item-33">
-                    <a href="https://www.instagram.com/joylandtravels" target="_blank" rel="noopener noreferrer">
-                      Instagram
-                    </a>
-                  </li>
-                  <li className="menu-item menu-item-type-custom menu-item-object-custom level-1 menu-item-34">
-                    <a href="https://www.facebook.com/joylandtravels" target="_blank" rel="noopener noreferrer">
-                      Facebook
-                    </a>
-                  </li>
-                </ul>
-              </nav>
-              <a className="email d-block mb-2 c-white text-36 font-500" href="mailto:joylandtravel@gmail.com">
-                joylandtravel@gmail.com
-              </a>
-              <span className="c-white text-36 font-500 me-4 d-inline-block">
-                Phone / WhatsApp |{' '}
-                <a className="c-white text-decoration-underline" title="Phone / WhatsApp" href="tel:+923343761321">
-                  0334-3761321
-                </a>
-              </span>
-              <p className="c-white text-18 font-400 mt-3 mb-2 opacity-90">
-                BALAD TRADE CENTER-II (BTC-2), 7th Floor, Office No. 701, 114 Alamgir Road, Bahadurabad, Karachi 74800, Pakistan.
+              <p style={{ fontSize: '14.5px', lineHeight: 1.65, color: 'rgba(254, 248, 237, 0.78)', maxWidth: '340px' }}>
+                Licensed travel specialists based in Karachi, Pakistan — delivering trusted air ticketing, Umrah &amp;
+                spiritual packages, executive travel, visas, and bespoke holidays worldwide.
               </p>
-              <span
-                className="d-inline-block px-3 py-1 text-14 font-600"
+
+              <div
+                className="d-inline-flex align-items-center gap-2 px-3 py-2 mt-2"
                 style={{
                   borderRadius: '999px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.16)',
-                  color: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  background: 'rgba(245, 158, 11, 0.16)',
+                  border: '1px solid rgba(245, 158, 11, 0.35)',
+                  color: '#fde68a',
+                  fontSize: '12.5px',
+                  fontWeight: 600,
                 }}
               >
-                JOYLAND TRAVEL &amp; TOURS · DTS Licence No. 6185
-              </span>
+                DTS Licence No. 6185 · Verified Agency
+              </div>
+
+              <div className="d-flex flex-wrap gap-2 mt-4">
+                <a
+                  href="https://wa.me/923343761321"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="jl-btn jl-btn--outline-light jl-btn--sm"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href="https://www.instagram.com/joylandtravels"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="jl-btn jl-btn--outline-light jl-btn--sm"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/joylandtravels"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="jl-btn jl-btn--outline-light jl-btn--sm"
+                >
+                  Facebook
+                </a>
+              </div>
             </div>
-            <div className="col-12 col-lg-3 d-flex justify-content-start justify-content-lg-end mt-4 mt-lg-0">
-              <img
-                src="/assets/images/na-bg.png"
-                alt="Joyland Travel & Tours"
-                width={220}
-                height={220}
-                style={{
-                  width: 'clamp(140px, 14vw, 220px)',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  filter: 'drop-shadow(0 8px 24px rgba(255, 255, 255, 0.35))',
-                }}
-              />
+
+            {/* Column 2: Quick Links */}
+            <div>
+              <h3 className="jl-footer-title">Quick Links</h3>
+              <ul className="jl-footer-links">
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                <li>
+                  <Link href="/about">About Us</Link>
+                </li>
+                <li>
+                  <Link href="/services">Our Services</Link>
+                </li>
+                <li>
+                  <Link href="/travel-packages">Travel Packages</Link>
+                </li>
+                <li>
+                  <Link href="/plan-your-trip">Plan Your Trip &amp; Track Booking</Link>
+                </li>
+                <li>
+                  <Link href="/contact-us">Contact Us</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Core Services */}
+            <div>
+              <h3 className="jl-footer-title">Travel Services</h3>
+              <ul className="jl-footer-links">
+                <li>
+                  <Link href="/services">Executive &amp; Maritime Travel</Link>
+                </li>
+                <li>
+                  <Link href="/services">Worldwide Air Ticketing</Link>
+                </li>
+                <li>
+                  <Link href="/services">Global Hotel Reservations</Link>
+                </li>
+                <li>
+                  <Link href="/travel-packages?category=umrah">Umrah &amp; Haramain Stays</Link>
+                </li>
+                <li>
+                  <Link href="/services">Visit &amp; Tourist Visas</Link>
+                </li>
+                <li>
+                  <Link href="/services">Logistics &amp; Group Tours</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: Karachi Office */}
+            <div>
+              <h3 className="jl-footer-title">Karachi Head Office</h3>
+              <div className="d-grid gap-3" style={{ fontSize: '14.5px', color: 'rgba(254, 248, 237, 0.82)' }}>
+                <div>
+                  <strong className="d-block text-white mb-1">Office Address</strong>
+                  BALAD TRADE CENTER-II (BTC-2), 7th Floor, Office No. 701, 114 Alamgir Road, Bahadurabad, Karachi
+                  74800, Pakistan.
+                </div>
+                <div>
+                  <strong className="d-block text-white mb-1">Phone / WhatsApp</strong>
+                  <a href="tel:+923343761321" style={{ color: '#7dd3fc', fontWeight: 600 }}>
+                    0334-3761321
+                  </a>{' '}
+                  ·{' '}
+                  <a
+                    href="https://wa.me/923343761321"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#fde68a', fontWeight: 600 }}
+                  >
+                    Chat on WhatsApp ↗
+                  </a>
+                </div>
+                <div>
+                  <strong className="d-block text-white mb-1">Email Desk</strong>
+                  <a href="mailto:joylandtravel@gmail.com" style={{ color: '#7dd3fc', fontWeight: 600 }}>
+                    joylandtravel@gmail.com
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="copyright row justify-space-between c-ciel text-24 font-600 mt-100">
-            <div className="col-12 col-md-6">
-              <p className="text-24 font-600 mb-lg-0 mb-1">©2026 Joyland Travel &amp; Tours · DTS Licence No. 6185</p>
-            </div>
-            <div className="col-12 col-md-6 text-md-end">
-              <p className="text-24 font-600 mb-0">
-                Made by{' '}
-                <a
-                  className="c-ciel d-inline-block"
-                  href="https://www.nexeagent.com/"
-                  title="NexeAgent"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  NexeAgent
-                </a>
-              </p>
+          <div className="jl-footer-bottom">
+            <div>© 2026 Joyland Travel &amp; Tours · DTS Licence No. 6185. All rights reserved.</div>
+            <div>
+              Crafted with care ·{' '}
+              <a
+                href="https://www.nexeagent.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#7dd3fc', fontWeight: 600 }}
+              >
+                NexeAgent
+              </a>
             </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

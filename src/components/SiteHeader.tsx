@@ -8,73 +8,62 @@ interface SiteHeaderProps {
   showPlanYourTrip?: boolean;
 }
 
+const SERVICE_LINKS = [
+  { label: 'Executive & Corporate Travel', href: '/services#services-explorer', desc: 'VIP itineraries & 24/7 desk' },
+  { label: 'Air Ticketing & Flights', href: '/services#services-explorer', desc: 'Worldwide & marine airfares' },
+  { label: 'Global Hotel Stays', href: '/services#services-explorer', desc: 'Handpicked 3★ to 5★ hotels' },
+  { label: 'Umrah & Spiritual Travel', href: '/travel-packages?category=umrah', desc: 'Haramain stays, visa & Ziyarat' },
+  { label: 'Visa Consultancy', href: '/services#services-explorer', desc: 'Visit & tourist visa guidance' },
+  { label: 'Logistics & Transfers', href: '/services#services-explorer', desc: 'Seamless ground coordination' },
+];
+
 export default function SiteHeader({ showPlanYourTrip = true }: SiteHeaderProps) {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesSubOpen, setServicesSubOpen] = useState(false);
-  const navRef = useRef<HTMLElement | null>(null);
-  const subListRef = useRef<HTMLUListElement | null>(null);
-  const subItemRef = useRef<HTMLLIElement | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLLIElement | null>(null);
 
-  // Close mega-menu and reset submenu cleanly whenever the route changes
   useEffect(() => {
-    setMenuOpen(false);
-    setServicesSubOpen(false);
-    if (typeof window !== 'undefined' && window.lenis) {
-      window.lenis.start();
-    }
+    setDrawerOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
   }, [pathname]);
 
-  // Toggle Lenis scroll lock cleanly when mega-menu opens/closes
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.lenis) return;
-    if (menuOpen) {
-      window.lenis.stop();
-    } else {
-      window.lenis.start();
-    }
-  }, [menuOpen]);
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  // GSAP stagger reveal for Services sub-menu items
   useEffect(() => {
-    const subList = subListRef.current;
-    const gsap = typeof window !== 'undefined' ? window.gsap : null;
-    if (!subList || !gsap) return;
-    const items = subList.querySelectorAll('li');
-    if (servicesSubOpen) {
-      gsap.fromTo(
-        items,
-        { y: 10, opacity: 0 },
-        { duration: 0.5, y: 0, opacity: 1, stagger: 0.08, overwrite: 'auto' }
-      );
-    } else {
-      gsap.to(items, { duration: 0.3, y: 10, opacity: 0, stagger: 0.04, overwrite: 'auto' });
-    }
-  }, [servicesSubOpen]);
-
-  // Close submenu when clicking outside the Services menu item
-  useEffect(() => {
-    const handleDocClick = (e: MouseEvent) => {
-      if (servicesSubOpen && subItemRef.current && !subItemRef.current.contains(e.target as Node)) {
-        setServicesSubOpen(false);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDrawerOpen(false);
+        setServicesOpen(false);
       }
     };
-    document.addEventListener('click', handleDocClick);
-    return () => document.removeEventListener('click', handleDocClick);
-  }, [servicesSubOpen]);
+    const onDocClick = (e: MouseEvent) => {
+      if (servicesOpen && dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('click', onDocClick);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('click', onDocClick);
+    };
+  }, [servicesOpen]);
 
-  const handleToggleMenu = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setMenuOpen((prev) => !prev);
-    setServicesSubOpen(false);
-  };
-
-  const renderAnimatedLinkContent = (label: string) => (
-    <>
-      <span className="text-default">{label}</span>
-      <span className="text-hover">{label}</span>
-    </>
-  );
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [drawerOpen]);
 
   const isHome = pathname === '/';
   const isAbout = pathname === '/about';
@@ -83,230 +72,361 @@ export default function SiteHeader({ showPlanYourTrip = true }: SiteHeaderProps)
   const isContact = pathname === '/contact-us';
 
   return (
-    <header id="header" className="position-absolute w-100 z-index-10">
-      <div id="mega-menu" className={`bg-white vh-100 w-100 position-fixed top-0 start-0 bg-white${menuOpen ? ' active' : ''}`}>
-        <div className="position-relative h-100 align-items-center d-flex flex-wrap min-vh-100 fit-img vh-100">
-          <picture>
-            <source srcSet="/assets/images/Menu-1-scaled.jpg.webp" type="image/webp" />
-            <img
-              width={1440}
-              height={900}
-              src="/assets/images/Menu-1-scaled.jpg"
-              className="position-absolute top-0 start-0 h-100 w-100 pad-20"
-              alt=""
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
+    <header className="jl-header-wrap">
+      {/* Top Utility Bar */}
+      <div className="jl-topbar">
+        <div className="jl-container jl-topbar-inner">
+          <div className="jl-topbar-group">
+            <span className="jl-topbar-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              DTS Licence No. 6185
+            </span>
+            <span className="jl-topbar-item jl-topbar-hide-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Bahadurabad, Karachi · Pakistan
+            </span>
+          </div>
 
-          <nav ref={navRef} id="header-navigation" className="position-relative d-md-inline-flex header-navigation w-100 mb-4" aria-label="Header Menu">
-            <div className="menu-main-menu-container">
-              <ul id="menu-main-menu" className="navigation header-navigation list-unstyled mb-0">
-                <li
-                  id="menu-item-160"
-                  className={`menu-item menu-item-type-post_type menu-item-object-page level-1 menu-item-160${
-                    isAbout ? ' current-menu-item page_item page-item-2 current_page_item' : ''
-                  }`}
-                >
-                  <Link href="/about" aria-current={isAbout ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('About')}
-                  </Link>
-                </li>
-
-                <li
-                  ref={subItemRef}
-                  id="menu-item-159"
-                  className={`menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children level-1 menu-item-159${
-                    isServices ? ' current-menu-item page_item page-item-154 current_page_item' : ''
-                  }${servicesSubOpen ? ' is-open' : ''}`}
-                >
-                  <span
-                    className={`position-relative menu-item-has-children-content-wrapper d-flex flex-wrap align-items-center justify-content-between${
-                      servicesSubOpen ? ' active' : ''
-                    }`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setServicesSubOpen((prev) => !prev);
-                    }}
-                  />
-                  <Link href="/services" aria-current={isServices ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('Services')}
-                  </Link>
-                  <ul ref={subListRef} className="sub-menu">
-                    <li id="menu-item-488" className="menu-item menu-item-type-post_type menu-item-object-service level-2 menu-item-488">
-                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
-                        {renderAnimatedLinkContent('Flights')}
-                      </Link>
-                    </li>
-                    <li id="menu-item-490" className="menu-item menu-item-type-post_type menu-item-object-service level-2 menu-item-490">
-                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
-                        {renderAnimatedLinkContent('Hotels')}
-                      </Link>
-                    </li>
-                    <li id="menu-item-489" className="menu-item menu-item-type-post_type menu-item-object-service level-2 menu-item-489">
-                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
-                        {renderAnimatedLinkContent('Logistics')}
-                      </Link>
-                    </li>
-                    <li id="menu-item-791" className="menu-item menu-item-type-custom menu-item-object-custom level-2 menu-item-791">
-                      <Link href={isHome ? '#services' : '/services'} onClick={() => setMenuOpen(false)}>
-                        {renderAnimatedLinkContent('Executive Travel')}
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
-
-                <li
-                  id="menu-item-793"
-                  className={`menu-item menu-item-type-post_type menu-item-object-page level-1 menu-item-793${
-                    isPackages ? ' current-menu-item page_item page-item-678 current_page_item' : ''
-                  }`}
-                >
-                  <Link href="/travel-packages" aria-current={isPackages ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('Travel Packages')}
-                  </Link>
-                </li>
-
-                <li id="menu-item-487" className="menu-item menu-item-type-post_type_archive menu-item-object-jobs level-1 menu-item-487">
-                  <Link href="/" onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('Careers')}
-                  </Link>
-                </li>
-
-                <li id="menu-item-184" className="menu-item menu-item-type-post_type menu-item-object-page level-1 menu-item-184">
-                  <Link href="/#latest-news" onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('News & Travel Insights')}
-                  </Link>
-                </li>
-
-                <li
-                  id="menu-item-158"
-                  className={`menu-item menu-item-type-post_type menu-item-object-page level-1 menu-item-158${
-                    isContact ? ' current-menu-item page_item page-item-156 current_page_item' : ''
-                  }`}
-                >
-                  <Link href="/contact-us" aria-current={isContact ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('Contact Us')}
-                  </Link>
-                </li>
-
-                <li id="menu-item-474" className="hideDesktop menu-item menu-item-type-post_type menu-item-object-page level-1 menu-item-474">
-                  <Link href="/plan-your-trip" onClick={() => setMenuOpen(false)}>
-                    {renderAnimatedLinkContent('Plan Your Trip')}
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </nav>
-
-          <div className="mega-menu-social position-absolute">
-            <ul id="menu-social-menu" className="social-menu-list">
-              <li id="menu-item-842" className="menu-item menu-item-type-custom menu-item-object-custom level-1 menu-item-842">
-                <a href="https://wa.me/923343761321" target="_blank" rel="noopener noreferrer">
-                  WhatsApp
-                </a>
-              </li>
-              <li id="menu-item-33" className="menu-item menu-item-type-custom menu-item-object-custom level-1 menu-item-33">
-                <a href="https://www.instagram.com/joylandtravels" target="_blank" rel="noopener noreferrer">
-                  Instagram
-                </a>
-              </li>
-              <li id="menu-item-34" className="menu-item menu-item-type-custom menu-item-object-custom level-1 menu-item-34">
-                <a href="https://www.facebook.com/joylandtravels" target="_blank" rel="noopener noreferrer">
-                  Facebook
-                </a>
-              </li>
-            </ul>
+          <div className="jl-topbar-group">
+            <a href="tel:+923343761321" className="jl-topbar-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              0334-3761321
+            </a>
+            <a
+              href="mailto:joylandtravel@gmail.com"
+              className="jl-topbar-item jl-topbar-hide-sm"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              joylandtravel@gmail.com
+            </a>
+            <a
+              href="https://wa.me/923343761321"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="jl-topbar-item"
+              aria-label="WhatsApp Joyland Travel"
+            >
+              WhatsApp ↗
+            </a>
           </div>
         </div>
       </div>
 
-      <div className="container-fluid g-0">
-        <div className="row align-items-center">
-          <div className="col-12 col-md-6">
-            <div id="header-left" className="position-relative d-flex flex-wrap align-items-center z-index-1">
-              <div id="logo" className="logo text-center">
-                <div className="site-logo">
-                  <Link href="/" className="custom-logo-link" rel="home" aria-current={isHome ? 'page' : undefined}>
-                    <img
-                      width={isHome ? 142 : 132}
-                      height={isHome ? 142 : 132}
-                      src="/assets/images/na-bg.png"
-                      className="custom-logo"
-                      alt="Joyland Travels & Tours"
-                      decoding="async"
-                      style={{ objectFit: 'contain' }}
-                    />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Main Sticky Navbar */}
+      <nav className={`jl-navbar${scrolled ? ' is-scrolled' : ''}`} aria-label="Main Navigation">
+        <div className="jl-container jl-navbar-inner">
+          <Link href="/" className="jl-brand" aria-current={isHome ? 'page' : undefined}>
+            <span className="jl-brand-logo-box">
+              <img
+                src="/assets/images/na-bg.png"
+                alt="Joyland Travels & Tours"
+                width={52}
+                height={52}
+              />
+            </span>
+            <span className="jl-brand-text">
+              <span className="jl-brand-name">JOYLAND</span>
+              <span className="jl-brand-sub">Travels &amp; Tours</span>
+            </span>
+          </Link>
 
-          <div className="col-12 col-md-6">
-            <div id="header-right" className="position-fixed d-flex flex-wrap align-items-center justify-content-end z-index-2">
-              <div
-                id="menu-toggle"
-                className={`position-relative d-flex align-items-center justify-content-center me-lg-4 me-2 border-radius-50${
-                  menuOpen ? ' active' : ''
-                }`}
-                role="button"
-                tabIndex={0}
-                aria-label="Toggle navigation"
-                onClick={handleToggleMenu}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setMenuOpen((prev) => !prev);
-                    setServicesSubOpen(false);
-                  }
-                }}
-              >
-                <div className="position-relative d-flex flex-column flex-wrap align-items-center">
-                  <span className="position-relative d-inline-flex menu-line top transition" />
-                  <span className="position-relative d-inline-flex menu-line mid transition" />
-                  <span className="position-relative d-inline-flex menu-line bot transition" />
-                </div>
-              </div>
-
-              {showPlanYourTrip && (
-                <Link href="/plan-your-trip" className="d-flex button-wrapper">
-                  <span className="button line-height1 d-flex align-items-center justify-content-center position-relative text-18 c-dark-blue font-500">
-                    PLAN YOUR TRIP
-                  </span>
-                  <span className="arrow-wrapper position-relative">
-                    <svg className="hole" width="69" height="69" viewBox="0 0 69 69" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        opacity="0.8"
-                        d="M34.2568 0C53.2876 0 68.7156 15.4273 68.7158 34.458C68.7158 53.4889 53.2877 68.917 34.2568 68.917H0V0H34.2568ZM33.5908 5.23438C17.545 5.23442 4.53733 18.3181 4.53711 34.458C4.53711 50.5981 17.5448 63.6826 33.5908 63.6826C49.6369 63.6826 62.6445 50.5981 62.6445 34.458C62.6443 18.3181 49.6367 5.23438 33.5908 5.23438Z"
-                        fill="#fff"
-                      />
-                    </svg>
-                    <span className="border-radius-50 arrow position-absolute overflow-hidden">
-                      <svg className="arrow-inner" width="47" height="47" viewBox="0 0 47 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle className="first-circle" opacity="0.8" cx="23.2569" cy="23.4587" r="23.2594" fill="" />
-                        <mask id="mask0_589_860_hdr" style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="-1" y="0" width="48" height="47">
-                          <circle cx="23.2569" cy="23.4587" r="23.2594" fill="#fff" />
-                        </mask>
-                        <g mask="url(#mask0_589_860_hdr)">
-                          <path
-                            d="M12.0702 33.1173C12.0754 32.9698 12.1398 32.8323 12.2475 32.7331L31.9692 13.7866L24.3096 13.6331C24.1576 13.6322 24.0112 13.5698 23.9055 13.4597C23.7997 13.3496 23.7432 13.2009 23.7485 13.049C23.7613 12.7386 24.0218 12.4949 24.3322 12.5055L33.267 12.6846C33.3288 12.6748 33.3927 12.6761 33.4542 12.6884L33.9166 12.6976L33.9073 13.1623C33.9171 13.2242 33.9159 13.2859 33.9036 13.3473L33.7245 22.2821C33.7226 22.4847 33.6131 22.672 33.4349 22.772C33.2566 22.8698 33.0408 22.8654 32.8667 22.7606C32.6926 22.6536 32.5906 22.462 32.5969 22.2595L32.7505 14.5998L13.0288 33.5463C12.8625 33.7104 12.6148 33.7539 12.403 33.6593C12.189 33.5647 12.0567 33.3505 12.0702 33.1173Z"
-                            fill="#262262"
-                          />
-                          <path
-                            d="M-16.3581 59.8224C-16.353 59.6748 -16.2885 59.5373 -16.1808 59.4382L3.54089 40.4917L-4.11874 40.3381C-4.27074 40.3373 -4.41711 40.2749 -4.52286 40.1648C-4.62861 40.0547 -4.68511 39.906 -4.67986 39.7541C-4.66703 39.4437 -4.40657 39.1999 -4.09613 39.2106L4.83863 39.3897C4.90051 39.3799 4.96438 39.3812 5.02583 39.3934L5.48831 39.4027L5.47899 39.8674C5.48877 39.9293 5.48753 39.9909 5.47529 40.0524L5.29616 48.9871C5.2943 49.1898 5.1848 49.3771 5.00654 49.4771C4.82832 49.5748 4.61249 49.5705 4.43834 49.4657C4.26423 49.3586 4.16232 49.1671 4.16858 48.9645L4.32214 41.3049L-15.3995 60.2514C-15.5659 60.4155 -15.8135 60.459 -16.0253 60.3644C-16.2393 60.2698 -16.3716 60.0556 -16.3581 59.8224Z"
-                            fill="#262262"
-                          />
-                        </g>
-                      </svg>
-                    </span>
-                  </span>
+          <ul className="jl-nav-links">
+            <li className="jl-nav-item">
+              <Link href="/" className={`jl-nav-link${isHome ? ' is-active' : ''}`}>
+                Home
+              </Link>
+            </li>
+            <li className="jl-nav-item">
+              <Link href="/about" className={`jl-nav-link${isAbout ? ' is-active' : ''}`}>
+                About Us
+              </Link>
+            </li>
+            <li className="jl-nav-item" ref={dropdownRef}>
+              <div className="d-flex align-items-center">
+                <Link href="/services" className={`jl-nav-link${isServices ? ' is-active' : ''}`}>
+                  Services
                 </Link>
-              )}
-            </div>
+                <button
+                  type="button"
+                  aria-label="Toggle Services Menu"
+                  aria-expanded={servicesOpen}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setServicesOpen((prev) => !prev);
+                  }}
+                  style={{
+                    border: 0,
+                    background: 'transparent',
+                    color: '#262262',
+                    padding: '6px 6px 6px 0',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+              </div>
+              <div className={`jl-nav-dropdown${servicesOpen ? ' is-open' : ''}`}>
+                {SERVICE_LINKS.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="jl-dropdown-link"
+                    onClick={() => setServicesOpen(false)}
+                  >
+                    <span>
+                      <strong className="d-block" style={{ fontSize: '14px', fontWeight: 600 }}>
+                        {item.label}
+                      </strong>
+                      <small style={{ fontSize: '12px', color: '#525475' }}>{item.desc}</small>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </div>
+            </li>
+            <li className="jl-nav-item">
+              <Link href="/travel-packages" className={`jl-nav-link${isPackages ? ' is-active' : ''}`}>
+                Travel Packages
+              </Link>
+            </li>
+            <li className="jl-nav-item">
+              <Link href="/#travel-regions" className="jl-nav-link">
+                Destinations
+              </Link>
+            </li>
+            <li className="jl-nav-item">
+              <Link href="/#travel-faqs" className="jl-nav-link">
+                FAQs
+              </Link>
+            </li>
+            <li className="jl-nav-item">
+              <Link href="/contact-us" className={`jl-nav-link${isContact ? ' is-active' : ''}`}>
+                Contact Us
+              </Link>
+            </li>
+          </ul>
+
+          <div className="jl-nav-actions">
+            {showPlanYourTrip && (
+              <Link href="/plan-your-trip" className="jl-btn jl-btn--primary jl-btn--sm jl-nav-cta-desktop">
+                Plan Your Trip
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </Link>
+            )}
+            <button
+              type="button"
+              className="jl-mobile-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen(true)}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
           </div>
         </div>
-      </div>
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
+      <div
+        className={`jl-mobile-backdrop${drawerOpen ? ' is-open' : ''}`}
+        onClick={() => setDrawerOpen(false)}
+        aria-hidden={!drawerOpen}
+      />
+      <aside
+        className={`jl-mobile-drawer${drawerOpen ? ' is-open' : ''}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!drawerOpen}
+      >
+        <div>
+          <div className="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+            <Link href="/" className="jl-brand" onClick={() => setDrawerOpen(false)}>
+              <span className="jl-brand-logo-box" style={{ width: '46px', height: '46px' }}>
+                <img src="/assets/images/na-bg.png" alt="Joyland Travels & Tours" width={42} height={42} />
+              </span>
+              <span className="jl-brand-text">
+                <span className="jl-brand-name" style={{ fontSize: '16px' }}>JOYLAND</span>
+                <span className="jl-brand-sub">DTS Licence #6185</span>
+              </span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close navigation menu"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '12px',
+                border: '1px solid rgba(38,34,98,0.16)',
+                background: '#fef8ed',
+                color: '#262262',
+                cursor: 'pointer',
+              }}
+            >
+              ✕
+            </button>
+          </div>
+
+          <ul className="list-unstyled m-0 p-0 d-grid gap-1">
+            <li>
+              <Link
+                href="/"
+                className="d-block px-3 py-2 rounded-3 fw-semibold"
+                style={{ color: isHome ? '#27aae1' : '#262262', fontSize: '16px' }}
+                onClick={() => setDrawerOpen(false)}
+              >
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/about"
+                className="d-block px-3 py-2 rounded-3 fw-semibold"
+                style={{ color: isAbout ? '#27aae1' : '#262262', fontSize: '16px' }}
+                onClick={() => setDrawerOpen(false)}
+              >
+                About Us
+              </Link>
+            </li>
+            <li>
+              <div className="d-flex align-items-center justify-content-between px-3 py-2">
+                <Link
+                  href="/services"
+                  className="fw-semibold"
+                  style={{ color: isServices ? '#27aae1' : '#262262', fontSize: '16px' }}
+                  onClick={() => setDrawerOpen(false)}
+                >
+                  Services
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen((p) => !p)}
+                  aria-label="Expand Services"
+                  style={{
+                    border: 0,
+                    background: '#fef8ed',
+                    color: '#262262',
+                    borderRadius: '8px',
+                    width: '32px',
+                    height: '32px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {mobileServicesOpen ? '−' : '+'}
+                </button>
+              </div>
+              {mobileServicesOpen && (
+                <div className="ps-4 pb-2 d-grid gap-1">
+                  {SERVICE_LINKS.map((s) => (
+                    <Link
+                      key={s.label}
+                      href={s.href}
+                      className="py-1 text-14"
+                      style={{ color: '#525475', fontSize: '14px' }}
+                      onClick={() => setDrawerOpen(false)}
+                    >
+                      {s.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </li>
+            <li>
+              <Link
+                href="/travel-packages"
+                className="d-block px-3 py-2 rounded-3 fw-semibold"
+                style={{ color: isPackages ? '#27aae1' : '#262262', fontSize: '16px' }}
+                onClick={() => setDrawerOpen(false)}
+              >
+                Travel Packages
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/#travel-regions"
+                className="d-block px-3 py-2 rounded-3 fw-semibold"
+                style={{ color: '#262262', fontSize: '16px' }}
+                onClick={() => setDrawerOpen(false)}
+              >
+                Destinations
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/#travel-faqs"
+                className="d-block px-3 py-2 rounded-3 fw-semibold"
+                style={{ color: '#262262', fontSize: '16px' }}
+                onClick={() => setDrawerOpen(false)}
+              >
+                Travel FAQs
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact-us"
+                className="d-block px-3 py-2 rounded-3 fw-semibold"
+                style={{ color: isContact ? '#27aae1' : '#262262', fontSize: '16px' }}
+                onClick={() => setDrawerOpen(false)}
+              >
+                Contact Us
+              </Link>
+            </li>
+          </ul>
+
+          <div className="mt-4 pt-3 border-top d-grid gap-2">
+            <Link
+              href="/plan-your-trip"
+              className="jl-btn jl-btn--primary w-100"
+              onClick={() => setDrawerOpen(false)}
+            >
+              Plan Your Trip →
+            </Link>
+            <a
+              href="https://wa.me/923343761321"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="jl-btn jl-btn--outline w-100"
+            >
+              WhatsApp: 0334-3761321
+            </a>
+          </div>
+        </div>
+
+        <div className="pt-4 mt-4 border-top" style={{ fontSize: '13px', color: '#525475' }}>
+          <div className="fw-semibold" style={{ color: '#262262' }}>
+            Joyland Travel &amp; Tours
+          </div>
+          <div>BTC-2, 7th Floor, Office 701, Bahadurabad, Karachi</div>
+          <div className="mt-2 d-flex gap-3">
+            <a href="https://www.facebook.com/joylandtravels" target="_blank" rel="noopener noreferrer" style={{ color: '#27aae1' }}>
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/joylandtravels" target="_blank" rel="noopener noreferrer" style={{ color: '#27aae1' }}>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </aside>
     </header>
   );
 }

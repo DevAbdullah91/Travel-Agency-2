@@ -42,43 +42,7 @@ export function waitForGlobals(names: string[], onReady: () => void): () => void
 }
 
 export function ensureLenis() {
-  if (typeof window === 'undefined' || !window.Lenis || !window.ScrollTrigger || !window.gsap) {
-    return null;
-  }
-
-  if (window.lenis) return window.lenis;
-
-  const lenis = new window.Lenis({
-    smooth: true,
-    smoothWheel: true,
-    duration: 3,
-    lerp: 0.08,
-  });
-
-  window.lenis = lenis;
-
-  window.ScrollTrigger.scrollerProxy(document.documentElement, {
-    scrollTop(value?: number) {
-      return arguments.length ? lenis.scrollTo(value) : lenis.scroll;
-    },
-    getBoundingClientRect() {
-      return {
-        top: 0,
-        left: 0,
-        width: window.innerWidth,
-        height: window.innerHeight,
-      };
-    },
-    pinType: document.documentElement.style.transform ? 'transform' : 'fixed',
-  });
-
-  window.gsap.ticker.add((time: number) => {
-    lenis.raf(time * 1000);
-    window.ScrollTrigger.update();
-  });
-
-  window.gsap.ticker.lagSmoothing(0);
-  return lenis;
+  return null;
 }
 
 function animateFrom(elem: HTMLElement, direction = 1) {
